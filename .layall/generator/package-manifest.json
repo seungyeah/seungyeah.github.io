@@ -1,7 +1,7 @@
 {
   "format": "layall-generator-package",
   "version": 1,
-  "sha256": "a40dd68cf59196aaadd1bec85f3fd7c09a9e6eeb7f46ed5fa6d0eb453a29ed2a",
+  "sha256": "9ec4e3136e5e32c362fea6d6b21f14bc2aacc13ec58527bd49fe65940d0808c1",
   "entries": [
     {
       "path": "build.mjs",
@@ -571,7 +571,7 @@
     {
       "path": "generator/build-inputs.json",
       "size": 119098,
-      "sha256": "764f418282e8376ad9461c9995016135471668aa8b8e35ced9623e0c2e99e904"
+      "sha256": "ecd504c728316495ee1e7fc0e08e3628c8743647a5e3be4df3a55f8676a666b4"
     },
     {
       "path": "generator/client/article-code.mjs",
@@ -965,13 +965,13 @@
     },
     {
       "path": "generator/styles/no-script.css",
-      "size": 798,
-      "sha256": "5ce39323667f1bfdc3ae73eff8444aff4be35360256d51939c6fabeead7f262d"
+      "size": 1176,
+      "sha256": "4e69d2b3064d9b53d80832ff1c986a6d2a0a0707651eb4495b2484cc835d0c1d"
     },
     {
       "path": "generator/styles/note-navigation.css",
-      "size": 8934,
-      "sha256": "b560ff700b34e69c3034000846ed12b94e7a9c03db99830e7cb31576937ffdba"
+      "size": 9047,
+      "sha256": "0672a2a49a15ef5cb97a59b7e2c150df10b30f06ce47e018b957fa4f991779bd"
     },
     {
       "path": "generator/styles/palette.css",

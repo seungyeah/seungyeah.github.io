@@ -87,6 +87,10 @@ html[data-theme='docs'] .article {
 	border-radius: 0;
 	background: var(--reader-surface);
 }
+:where(html[data-theme='portfolio'], html[data-theme='layall']) .note-toc-bar {
+	width: auto;
+	margin-left: 0;
+}
 .note-toc-strip[data-pinned='true'] > .note-toc-bar {
 	position: fixed;
 	inset: var(--reading-bar-top, 0px) 0 auto;

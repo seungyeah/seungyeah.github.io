@@ -28,6 +28,19 @@ body[data-post-page='true'] .site-header {
 .note-toc-strip {
 	top: 0;
 }
+:where(html[data-theme='portfolio'], html[data-theme='layall']) .note-toc-dropdown[hidden] {
+	margin-inline: auto;
+	transform: none;
+}
+:where(html[data-theme='portfolio'], html[data-theme='layall']) .note-toc-strip {
+	container: framed-toc / scroll-state;
+}
+@container framed-toc scroll-state(stuck: top) {
+	.note-toc-bar {
+		width: 100vw;
+		margin-left: calc(50% - 50vw);
+	}
+}
 .article-body :is(h1, h2, h3, h4, h5, h6)[id] {
 	scroll-margin-top: calc(min(40dvh, 24rem) + 1rem);
 }
