@@ -72,23 +72,22 @@ export function createPages({
 	});
 	const folderName = (id) => String(folders.get(String(id))?.name ?? id ?? 'Unfiled');
 	const publicationDay = (post) => post.publicationDates?.publishedAt.slice(0, 10) ?? null;
-	const koreanDate = (value) => {
-		if (!value) return '';
+	const articleTime = (value) => {
 		const [year, month, day] = value.slice(0, 10).split('-').map(Number);
-		return `${year}년 ${month}월 ${day}일`;
+		return `<time datetime="${esc(value)}">${year}년 ${month}월 ${day}일</time>`;
 	};
 	const articleMetadata = (post) => {
 		const dates = post.publicationDates;
-		const date = dates
-			? koreanDate(dates.publishedAt) +
-				(Date.parse(dates.updatedAt) > Date.parse(dates.publishedAt)
-					? ` (${koreanDate(dates.updatedAt)} 수정)`
-					: '')
-			: '';
+		let dateLine = '';
+		if (dates) {
+			const laterUpdate = Date.parse(dates.updatedAt) > Date.parse(dates.publishedAt);
+			const initialUpdate = laterUpdate ? '' : ' class="article-initial-update"';
+			dateLine = `<span title="블로그 최초 게시일">${articleTime(dates.publishedAt)}</span><span${initialUpdate}> (${articleTime(dates.updatedAt)} 수정)</span>`;
+		}
 		const { bookId, folderName: folderLabel } = postInfo.get(post.postId);
 		return {
 			folder: `<div class="post-meta article-meta"><a href="${esc(href(`/#${bookId}`))}" data-blog-book="${esc(bookId)}">${esc(folderLabel)}</a></div>`,
-			dates: `<div class="post-meta article-date"><span class="article-date-default">${esc(date)}</span>${dates ? `<span class="article-date-note"><span title="블로그 최초 게시일">생성 <time datetime="${esc(dates.publishedAt)}">${esc(koreanDate(dates.publishedAt))}</time></span><span>수정 <time datetime="${esc(dates.updatedAt)}">${esc(koreanDate(dates.updatedAt))}</time></span></span>` : ''}</div>`,
+			dates: `<div class="post-meta article-date">${dateLine}</div>`,
 			listUrl: href(`/#${bookId}`),
 			listLabel: folderLabel,
 		};

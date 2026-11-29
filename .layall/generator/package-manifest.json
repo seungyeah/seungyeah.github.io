@@ -1,7 +1,7 @@
 {
   "format": "layall-generator-package",
   "version": 1,
-  "sha256": "9ec4e3136e5e32c362fea6d6b21f14bc2aacc13ec58527bd49fe65940d0808c1",
+  "sha256": "dd4b34bfc9d402736886841288e24b6caca23fd797bbc96632b907b0a82e3747",
   "entries": [
     {
       "path": "build.mjs",
@@ -571,7 +571,7 @@
     {
       "path": "generator/build-inputs.json",
       "size": 119098,
-      "sha256": "ecd504c728316495ee1e7fc0e08e3628c8743647a5e3be4df3a55f8676a666b4"
+      "sha256": "57ef3fedc6293f7e399a8a89b3f232e8a33aa3c942c6fc589c8e6f1cb8fa3879"
     },
     {
       "path": "generator/client/article-code.mjs",
@@ -845,8 +845,8 @@
     },
     {
       "path": "generator/render/pages.mjs",
-      "size": 10456,
-      "sha256": "0ead39ae4744bbd16329538442407b6bc0984e11720e42c06f2bb6fc37d94fe7"
+      "size": 10304,
+      "sha256": "62e5215a15234fe6b239e431d249c5809fa05165c1204ce56bd9124a896559c2"
     },
     {
       "path": "generator/render/pwa.mjs",
@@ -955,8 +955,8 @@
     },
     {
       "path": "generator/styles/layouts.css",
-      "size": 9027,
-      "sha256": "3a6f088ccc2000878593be383fdede147eea26064be9dd64ce1b07cd93d56021"
+      "size": 8937,
+      "sha256": "9204d0a3c19874a35e3fcd577856d98074216265555c208f131230af65e15dcc"
     },
     {
       "path": "generator/styles/maps.css",

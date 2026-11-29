@@ -2,7 +2,7 @@
   "format": "layall-generator-build-inputs",
   "version": 1,
   "bundlerVersion": "0.25.12",
-  "sourceStamp": "// layall-generator-source-sha256: 52e5e61455178d48ad23bba2c58d62c33e8c7780ccdfdc5234054db5633ea528",
+  "sourceStamp": "// layall-generator-source-sha256: f0c65aedd6eda04393c87e5011637854759a6664bccd85cd3f57c584a4bacb32",
   "inputs": [
     {
       "path": "node_modules/.pnpm/highlight.js@11.12.0/node_modules/highlight.js/lib/common.js",
@@ -2218,7 +2218,7 @@
     },
     {
       "path": "src-tauri/src/github_blog/generator/render/pages.mjs",
-      "sha256": "0ead39ae4744bbd16329538442407b6bc0984e11720e42c06f2bb6fc37d94fe7"
+      "sha256": "62e5215a15234fe6b239e431d249c5809fa05165c1204ce56bd9124a896559c2"
     },
     {
       "path": "src-tauri/src/github_blog/generator/render/pwa.mjs",
@@ -2306,7 +2306,7 @@
     },
     {
       "path": "src-tauri/src/github_blog/generator/styles/layouts.css",
-      "sha256": "3a6f088ccc2000878593be383fdede147eea26064be9dd64ce1b07cd93d56021"
+      "sha256": "9204d0a3c19874a35e3fcd577856d98074216265555c208f131230af65e15dcc"
     },
     {
       "path": "src-tauri/src/github_blog/generator/styles/maps.css",

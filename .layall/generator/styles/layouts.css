@@ -14,8 +14,11 @@ html[data-theme='layall'] .site-header {
 	background: var(--surface);
 	box-shadow: 0 2px 10px rgba(69, 88, 93, 0.04);
 }
-.article-date-note {
+.article-initial-update {
 	display: none;
+}
+.theme-article-layall .article-initial-update {
+	display: inline;
 }
 .note-protected-header {
 	display: contents;
@@ -98,14 +101,6 @@ html[data-theme='layall'] {
 }
 .theme-article-layall {
 	padding-top: 1.5rem;
-}
-.theme-article-layall .article-date-default {
-	display: none;
-}
-.theme-article-layall .article-date-note {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.25rem 1rem;
 }
 .theme-article-layall .article-body {
 	max-width: 42rem;
