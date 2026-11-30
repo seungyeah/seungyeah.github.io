@@ -69,6 +69,11 @@
       "nodeId": "D_kwDOUROzx84AqIaH",
       "number": 11
     },
+    "post-bb3db9326864dace23c65ee56e53af40": {
+      "authorId": "U_kgDOBwcVmQ",
+      "nodeId": "D_kwDOUROzx84Arm9r",
+      "number": 17
+    },
     "post-bcaf33d3524fbd2a5bde0a9335ae4f83": {
       "authorId": "U_kgDOBwcVmQ",
       "nodeId": "D_kwDOUROzx84AqGTq",
@@ -96,7 +101,7 @@
   },
   "githubIssuesEnabled": true,
   "githubReactionSnapshot": {
-    "capturedAt": 1795956685291,
+    "capturedAt": 1796008763733,
     "posts": {
       "post-23c354cda433bb63de6699862f0afa87": {
         "counts": {
@@ -214,6 +219,19 @@
           "rocket": 1
         },
         "discussionId": "D_kwDOUROzx84AqIaH"
+      },
+      "post-bb3db9326864dace23c65ee56e53af40": {
+        "counts": {
+          "+1": 0,
+          "-1": 0,
+          "confused": 0,
+          "eyes": 0,
+          "heart": 0,
+          "hooray": 0,
+          "laugh": 0,
+          "rocket": 0
+        },
+        "discussionId": "D_kwDOUROzx84Arm9r"
       },
       "post-bcaf33d3524fbd2a5bde0a9335ae4f83": {
         "counts": {
