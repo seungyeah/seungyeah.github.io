@@ -14,6 +14,14 @@ export function createShell({
 	topLinks,
 	discussionBehavior,
 }) {
+	const english = /^en\b/i.test(site.locale);
+	const contourHome = `<a class="contour-home" href="${esc(href('/'))}">${english ? 'Home' : '홈'}</a>`;
+	const contourLinks = `<span class="contour-links">
+		<a href="${esc(href('/#posts'))}" aria-label="${english ? 'Article archive' : '전체 글'}">
+			<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 5 2-3h16l2 3v16H2zM2 5h20m-15 8 3 3 6-6"/></svg></a>
+		<a href="${esc(href('/search/'))}" aria-label="${english ? 'Find articles' : '글 검색'}">
+			<svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5"/><path d="m16.5 7.5-2.7 6.3-6.3 2.7 2.7-6.3z" fill="currentColor" stroke="none"/></svg></a>
+	</span>`;
 	const adsenseClient = adsenseClientOf(site);
 	// Every page names the account so AdSense can verify the site.
 	const adsenseAccount = adsenseClient
@@ -121,7 +129,7 @@ export function createShell({
 			.map((name) => `<span>${esc(name)}</span>`)
 			.join('<span aria-hidden="true">·</span>');
 		const postToc = options.postToc
-			? `<div class="header-actions"><button class="post-toc-toggle" type="button" data-post-toc-toggle aria-expanded="false" aria-controls="post-table-of-contents">TOC</button><button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-navigation">Menu</button></div><aside class="post-toc-panel" id="post-table-of-contents" data-post-toc-panel data-open="false" aria-hidden="true" tabindex="-1"><div class="post-toc-head"><strong>On This Page</strong><button class="post-toc-close" type="button" data-post-toc-close aria-label="목차 닫기">×</button></div><nav aria-label="현재 글 목차">${options.postToc}</nav></aside>`
+			? `${contourHome}<div class="header-actions">${contourLinks}<button class="post-toc-toggle" type="button" data-post-toc-toggle aria-expanded="false" aria-controls="post-table-of-contents">TOC</button><button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-navigation">Menu</button></div><aside class="post-toc-panel" id="post-table-of-contents" data-post-toc-panel data-open="false" aria-hidden="true" tabindex="-1"><div class="post-toc-head"><strong>On This Page</strong><button class="post-toc-close" type="button" data-post-toc-close aria-label="목차 닫기">×</button></div><nav aria-label="현재 글 목차">${options.postToc}</nav></aside>`
 			: '<button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-navigation">Menu</button>';
 		return `<!doctype html><html lang="${esc(site.locale || 'ko-KR')}" data-layall-theme="${esc(theme)}" data-theme="${esc(theme)}" data-author-theme="${esc(theme)}" data-color-mode="${esc(site.colorMode || 'system')}"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="media-src blob:">${pwaHead}<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="${esc(description)}">${socialMetadata}${canonical}${robots}${verification}${adsenseAccount}${feeds}${structuredData}${ads}<title>${esc(title)}${title === siteTitle ? '' : ` · ${esc(siteTitle)}`}</title><link rel="stylesheet" href="${esc(href('/' + staticAssets.css))}"><noscript><link rel="stylesheet" href="${esc(href('/' + staticAssets.noScriptCss))}"></noscript></head><body data-page-kind="${esc(options.kind || 'page')}"${options.postToc ? ' data-post-page="true"' : ''}><a class="skip-link" href="#content">본문으로 건너뛰기</a><header class="site-header"><div class="header-inner"><a class="brand" href="${href('/')}">${esc(siteTitle)}</a>${postToc}<nav class="site-nav" id="site-navigation" data-nav>${nav}<div class="appearance-controls">${palettePicker}<span class="color-controls" aria-label="화면 테마"><button type="button" data-color="light" aria-label="라이트 모드">☀</button><button type="button" data-color="dark" aria-label="다크 모드">☾</button><button type="button" data-color="system" aria-label="시스템 모드">◐</button></span></div></nav></div></header><div data-theme-view>${activeBody}</div><noscript><nav class="docs-nav" aria-label="문서 안내"><a href="${href('/#posts')}">전체 문서</a></nav></noscript><div data-theme-pool hidden>${pool}</div><footer class="site-footer">${footerIdentity}${adsenseNotice}</footer><nav class="floating-nav" aria-label="빠른 탐색"><a href="${href('/')}">Home</a><a href="${href('/#posts')}">Post</a><a href="${href('/search/')}">Search</a></nav>${templates}<script type="application/json" data-site-config>${js(clientConfig)}</script>${discussionBehavior(options)}<script defer src="${esc(href('/' + staticAssets.site))}"></script></body></html>`;
 	};

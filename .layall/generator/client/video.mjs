@@ -113,7 +113,7 @@ export function mountPublicVideos(root, platform = globalThis) {
 					};
 					video.src = entry.url;
 					if (status) status.textContent = '';
-					void video.play()?.catch(() => {}); // Controls remain available after autoplay denial.
+					if (video.autoplay) void video.play()?.catch(() => {});
 				} catch {
 					if (current === generation && !disposed && status)
 						status.textContent =

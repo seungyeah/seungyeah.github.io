@@ -13,7 +13,8 @@ html[data-theme='layall'] .article {
 html[data-theme='blog'] .article {
 	--code-radius: 8px;
 }
-html[data-theme='minimal'] .article {
+html[data-theme='minimal'] .article,
+html[data-theme='norda'] .article {
 	--code-radius: 0;
 }
 html[data-theme='portfolio'] .article {

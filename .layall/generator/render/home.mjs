@@ -1,6 +1,8 @@
 import { projectHeatmap } from './home-data.mjs';
+import { renderNordaAbout } from './norda-about.mjs';
 import { esc, tagSegment } from './text.mjs';
 export function createHomeRenderer({
+	locale,
 	posts,
 	homeData,
 	publicationDay,
@@ -86,14 +88,15 @@ export function createHomeRenderer({
 			.join('')}</ul>`;
 	const docsHome = () =>
 		`<main id="content" class="docs-home"><nav class="docs-nav docs-directory" aria-label="전체 문서">${staticDocsTree(docsTreeEntries)}</nav></main>`;
-	const homeProfile = () => {
-		const links = [
-			...(profileUrl ? [{ label: 'Contact', url: profileUrl }] : []),
-			...externalLinks,
-		];
-		const image = profileImageMarkup();
-		return `<aside class="home-profile">${image ? `<div class="profile-portrait">${image}</div>` : ''}<div class="profile-copy">${author ? `<h1>${esc(author)}</h1>` : ''}${authorBio ? `<p class="profile-bio">${esc(authorBio)}</p>` : ''}${links.length ? `<nav class="profile-links" aria-label="Contact 및 외부 링크">${links.map((link) => `<a href="${esc(link.url)}" rel="me noopener">${esc(link.label)}</a>`).join('')}</nav>` : ''}</div></aside>`;
-	};
+	const links = [
+		...(profileUrl ? [{ label: 'Contact', url: profileUrl }] : []),
+		...externalLinks,
+	];
+	const profileLinks = links.length
+		? `<nav class="profile-links" aria-label="Contact 및 외부 링크">${links.map((link) => `<a href="${esc(link.url)}" rel="me noopener">${esc(link.label)}</a>`).join('')}</nav>`
+		: '';
+	const image = profileImageMarkup();
+	const profile = `<aside class="home-profile">${image ? `<div class="profile-portrait">${image}</div>` : ''}<div class="profile-copy">${author ? `<h1>${esc(author)}</h1>` : ''}${authorBio ? `<p class="profile-bio">${esc(authorBio)}</p>` : ''}${profileLinks}</div></aside>`;
 	const homeTabs = () =>
 		`<nav class="blog-tabs" data-blog-tabs aria-label="블로그 탐색">${[
 			['about-me', 'About Me'],
@@ -132,19 +135,35 @@ export function createHomeRenderer({
 	};
 	const tabs = homeTabs();
 	const bookMarkup = blogBooks();
-	const profile = homeProfile();
 	const heatmapMarkup = blogHeatmap(posts);
 	const reactions = reactionOverview();
-	const aboutMe = `<section id="about-me" data-blog-panel="about-me" class="blog-panel">${siteDescription.trim() ? `<div class="home-introduction article-body">${renderMarkdown(siteDescription).html}</div>` : '<p class="muted">아직 블로그 소개가 없습니다.</p>'}</section>`;
+	const introduction = siteDescription.trim()
+		? `<div class="home-introduction article-body">${renderMarkdown(siteDescription).html}</div>`
+		: '';
+	const emptyIntro = '<p class="muted">아직 블로그 소개가 없습니다.</p>';
+	const nordaAbout = renderNordaAbout({
+		locale,
+		author,
+		authorBio,
+		image,
+		profileLinks,
+		introduction: introduction || (authorBio ? '' : emptyIntro),
+		postCount: posts.length,
+		bookCount: books.length,
+		tagCount: tags.length,
+		pinnedCount: starred.length,
+	});
 	const renderHome = (_items, selectedTheme = theme) => {
+		const isNorda = selectedTheme === 'norda';
+		const aboutMe = `<section id="about-me" data-blog-panel="about-me" class="blog-panel">${isNorda ? nordaAbout : introduction || emptyIntro}</section>`;
 		const panels = `${aboutMe}${homeOverview(selectedTheme)}<section id="books" data-blog-panel="books" class="blog-panel"><header class="books-heading" data-books-heading hidden><h2><a class="books-back" href="#books" data-books-back aria-label="Books 목차로 돌아가기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"></path></svg><span data-books-title></span></a></h2><p class="books-meta muted"><span data-books-count></span><span data-books-period></span></p></header>${bookMarkup}</section>${homePosts(selectedTheme)}`;
 		const composition =
 			selectedTheme === 'blog'
 				? `${profile}<div class="home-main">${tabs}${panels}</div>`
 				: selectedTheme === 'docs'
 					? `${tabs}<div class="knowledge-layout">${profile}<div class="home-main">${panels}</div></div>`
-					: `${profile}${tabs}<div class="home-main">${panels}</div>`;
-		return `<main id="content" class="home home-${selectedTheme}" data-blog-home>${composition}</main>`;
+					: `${isNorda ? '' : profile}${tabs}<div class="home-main">${panels}</div>`;
+		return `<main id="content" class="home home-${selectedTheme}" data-blog-home${isNorda ? ' data-blog-default-tab="about-me"' : ''}>${composition}</main>`;
 	};
 	return { renderHome, docsHome };
 }

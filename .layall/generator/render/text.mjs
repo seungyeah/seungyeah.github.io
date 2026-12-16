@@ -65,6 +65,18 @@ const plainText = (value) =>
 		.replace(/[#>*_`~-]/g, ' ')
 		.replace(/\s+/g, ' ')
 		.trim();
+
+export function readingTimeLabel(html, locale) {
+	const text = html.replace(/<[^>]*>|&(?:#\d+|#x[\da-f]+|\w+);/gi, ' ');
+	// Count unspaced Chinese and Japanese passages by character, other prose by word.
+	const unspaced = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/gu;
+	const characters = text.match(unspaced)?.length ?? 0;
+	const words = text.replace(unspaced, ' ').match(/[\p{L}\p{N}]+/gu)?.length ?? 0;
+	const minutes = Math.ceil(words / 200 + characters / 400);
+	if (!minutes) return '';
+	return /^en\b/i.test(locale) ? `${minutes} min read` : `읽는 데 약 ${minutes}분`;
+}
+
 const excerpt = (value, limit = 180) => {
 	const text = plainText(value);
 	return text.length > limit ? `${text.slice(0, limit).trimEnd()}…` : text;

@@ -1,7 +1,8 @@
+import { quadratMap } from './quadrat-map.mjs';
 import { closesFence, openFence } from './markdown-fences.mjs';
 import { esc, plainText, safeExternal, safeSocialImage, slugify } from './text.mjs';
 
-export function createMarkdown({ href = (value) => value } = {}) {
+export function createMarkdown({ href = (value) => value, site, locale = site?.locale } = {}) {
 	const safeContentHref = (value) => {
 		const raw = String(value ?? '').trim();
 		if (!raw || raw.startsWith('//') || raw.includes('\\')) return null;
@@ -237,6 +238,7 @@ export function createMarkdown({ href = (value) => value } = {}) {
 		const html = [];
 		const headings = [];
 		let firstImage = null;
+		let leadPhoto = null;
 		const usedIds = new Set();
 		const rememberImage = (image) => {
 			firstImage ??= image;
@@ -275,9 +277,9 @@ export function createMarkdown({ href = (value) => value } = {}) {
 			const line = lines[index];
 			if (fence) {
 				if (closesFence(line, fence)) {
-					html.push(
-						`<pre><code${fence.language ? ` data-language="${esc(fence.language)}"` : ''}>${esc(fence.lines.join('\n'))}</code></pre>`
-					);
+					const source = fence.lines.join('\n');
+					const graphic = fence.language === 'quadrat-map' && quadratMap(source, locale);
+					html.push(graphic || `<pre><code${fence.language ? ` data-language="${esc(fence.language)}"` : ''}>${esc(source)}</code></pre>`);
 					fence = null;
 				} else fence.lines.push(line);
 				continue;
@@ -295,6 +297,8 @@ export function createMarkdown({ href = (value) => value } = {}) {
 			if (mediaCount) {
 				flushAll();
 				const media = inlineMarkdown(line, assets, true, rememberImage);
+				if (!leadPhoto && mediaCount === 1 && media.trimStart().startsWith('<figure class="article-image">'))
+					leadPhoto = media.trim();
 				html.push(
 					mediaCount > 1
 						? `<div class="image-gallery" data-image-gallery="true">${media}</div>`
@@ -393,7 +397,7 @@ export function createMarkdown({ href = (value) => value } = {}) {
 				`<pre><code${fence.language ? ` data-language="${esc(fence.language)}"` : ''}>${esc(fence.lines.join('\n'))}</code></pre>`
 			);
 		flushAll();
-		return { html: html.join('\n'), headings, firstImage };
+		return { html: html.join('\n'), headings, firstImage, leadPhoto };
 	};
 
 	return { renderMarkdown, inlineMarkdown };

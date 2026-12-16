@@ -17,6 +17,18 @@ const siteStyles = [
 	'home-responsive.css',
 	'palette.css',
 	'heatmap.css',
+	'norda.css',
+	'static-site-search.css',
+	'reader-collections.css',
+	'feldspar.css',
+	'brumal.css',
+	'sirocco.css',
+	'portolan-quarterly.css',
+	'comfrey.css',
+	'woad-markets.css',
+	'contour.css',
+	'quadrat.css',
+	'quadrat-graphic.css',
 ];
 
 export const readSiteStyles = () =>

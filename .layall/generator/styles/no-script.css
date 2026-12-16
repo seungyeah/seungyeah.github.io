@@ -28,7 +28,7 @@ body[data-post-page='true'] .site-header {
 .note-toc-strip {
 	top: 0;
 }
-:where(html[data-theme='portfolio'], html[data-theme='layall']) .note-toc-dropdown[hidden] {
+:where(html[data-theme='portfolio'], html[data-theme='layall'], html[data-theme='static-site-search']) .note-toc-dropdown[hidden] {
 	margin-inline: auto;
 	transform: none;
 }

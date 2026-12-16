@@ -1,0 +1,66 @@
+.reader-collections {
+	width: min(24rem, calc(100% - 2rem));
+	max-height: min(80dvh, 36rem);
+	overflow: auto;
+	overscroll-behavior: contain;
+	padding: 1.25rem;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	background: var(--paper);
+	color: var(--ink);
+}
+.reader-collections::backdrop {
+	background: rgb(24 25 22 / 38%);
+}
+.reader-collections header, .reader-collections form[data-create] {
+	display: flex;
+	align-items: end;
+	justify-content: space-between;
+	gap: 0.75rem;
+}
+.reader-collections header {
+	align-items: center;
+	margin-bottom: 0.75rem;
+}
+.reader-collections h2 {
+	margin: 0;
+	font: 600 1.5rem var(--feldspar-display, var(--font-ui));
+}
+.reader-collections label {
+	display: grid;
+	flex: 1;
+	min-width: 0;
+	gap: 0.25rem;
+	color: var(--muted);
+	font-size: 0.8125rem;
+}
+.reader-collections :is(button, select, input) {
+	min-height: 44px;
+	max-width: 100%;
+	padding: 0.4rem 0.75rem;
+	border: 1px solid var(--line);
+	border-radius: 0.75rem;
+	font: inherit;
+	color: var(--ink);
+	background: var(--surface);
+}
+.reader-collections button {
+	cursor: pointer;
+}
+.reader-collections [data-membership] {
+	margin-top: 0.5rem;
+}
+.reader-collections ul {
+	list-style: none;
+	padding: 0;
+}
+.reader-collections li a {
+	display: block;
+	padding: 0.45rem 0;
+	overflow-wrap: anywhere;
+}
+.reader-collections [role='status'] {
+	margin: 0.5rem 0 0;
+	color: var(--muted);
+	font-size: 0.8125rem;
+}

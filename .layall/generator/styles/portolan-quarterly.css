@@ -1,0 +1,247 @@
+html[data-theme='portolan-quarterly'] {
+	/* @tokens:portolan-quarterly */
+	--pq-width: 43rem;
+	--pq-gutter: clamp(1rem, 5.12vw, 1.75rem);
+	--pq-serif: ui-serif, 'New York', Georgia, 'Iowan Old Style', 'AppleMyungjo', Batang, serif;
+	--pq-photo-ink: #0f5f6e;
+}
+html[data-theme='portolan-quarterly'][data-color-mode='dark'] {
+	/* @tokens:portolan-quarterlyDark */
+}
+@media (prefers-color-scheme: dark) {
+	html[data-theme='portolan-quarterly'][data-color-mode='system'] {
+		/* @tokens:portolan-quarterlyDark */
+	}
+}
+
+html[data-theme='portolan-quarterly'] [data-post-page] .site-header {
+	background: var(--paper);
+	border-bottom: 1px solid var(--line);
+	backdrop-filter: none;
+}
+.header-inner:has(> .portolan-back) {
+	width: min(100%, var(--pq-width));
+	min-height: 45px;
+	padding-inline: calc(var(--pq-gutter) - 5px);
+}
+.header-inner:has(> .portolan-back) > .brand { display: none; }
+.portolan-back, .portolan-tools button, .portolan-tools + .nav-toggle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 44px;
+	border: 0;
+	background: transparent;
+	color: var(--accent);
+	cursor: pointer;
+}
+.portolan-back {
+	gap: 0.3125rem;
+	font-weight: 600;
+	font-size: calc(1.09375rem * var(--font-scale));
+	text-decoration: none;
+}
+.portolan-tools { position: relative; display: flex; }
+.portolan-tools button { width: 44px; padding: 0; }
+.portolan-back svg, .portolan-tools svg { width: 24px; height: 24px; }
+.portolan-tools [aria-pressed='true'] svg { fill: currentColor; }
+.portolan-tools [role='status']:not(:empty) {
+	position: absolute;
+	top: 100%;
+	right: 0;
+	width: max-content;
+	max-width: 75vw;
+	padding: 0.4rem 0.7rem;
+	background: var(--surface);
+	color: var(--ink);
+	box-shadow: var(--shadow);
+}
+.portolan-tools + .nav-toggle { padding-inline: 0.4rem; }
+
+.theme-article-portolan-quarterly.article-shell {
+	width: min(100%, var(--pq-width));
+	max-width: none;
+	padding: 0 var(--pq-gutter);
+}
+.theme-article-portolan-quarterly :is(.article, [data-protected-post]:has(.article-body)) {
+	display: flex;
+	flex-direction: column;
+}
+.theme-article-portolan-quarterly .editorial-photo {
+	order: -3;
+	display: block;
+	margin-inline: calc(-1 * var(--pq-gutter));
+}
+.theme-article-portolan-quarterly .editorial-photo :is(figure:not([data-stock]), [data-stock='portolan']) {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	isolation: isolate;
+	margin: 0;
+}
+.theme-article-portolan-quarterly .editorial-photo figure::before,
+.theme-article-portolan-quarterly .editorial-photo figure::after,
+.theme-article-portolan-quarterly .editorial-photo img {
+	grid-area: 1 / 1;
+}
+.theme-article-portolan-quarterly .editorial-photo figure::before {
+	content: '';
+	background: var(--pq-photo-ink);
+}
+.theme-article-portolan-quarterly .editorial-photo img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 430 / 283;
+	object-fit: cover;
+	object-position: 58% 36%;
+	margin: 0;
+	border-radius: 0;
+	filter: grayscale(1) contrast(1.34) brightness(0.93);
+	mix-blend-mode: screen;
+}
+.theme-article-portolan-quarterly .editorial-photo figure::after {
+	content: '';
+	background: radial-gradient(rgb(11 74 86 / 34%) 0.55px, transparent 0.7px) 0 0 / 3px 3px;
+	mix-blend-mode: multiply;
+	pointer-events: none;
+}
+.theme-article-portolan-quarterly .editorial-photo figcaption {
+	grid-row: 2;
+	max-width: 62ch;
+	margin: 0;
+	padding: 0.8125rem var(--pq-gutter) 0;
+	color: var(--muted);
+	font: 600 calc(0.84375rem * var(--font-scale))/1.42 var(--font-ui);
+	overflow-wrap: anywhere;
+}
+.theme-article-portolan-quarterly .editorial-photo figcaption a { color: inherit; text-underline-offset: 2px; }
+
+.portolan-audio { order: -2; margin-top: 1.3125rem; }
+.portolan-card {
+	padding: 1.4375rem clamp(0.875rem, 5.58vw, 1.5rem) 1.125rem;
+	background: var(--surface-2);
+	border: 1px solid var(--line);
+	border-radius: 3px;
+	box-shadow: var(--shadow);
+	text-align: center;
+}
+.portolan-card h2 {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.6875rem;
+	margin: 0 0 0.75rem;
+	color: var(--ink);
+	font: 400 small-caps calc(1.375rem * var(--font-scale))/1.2 var(--pq-serif);
+	letter-spacing: 0.035em;
+}
+.portolan-card h2 svg { width: 1.7rem; height: 1.4rem; }
+.portolan-story-title {
+	max-width: 37ch;
+	margin: 0 auto 0.875rem;
+	color: var(--muted);
+	font: calc(1rem * var(--font-scale))/1.44 var(--font-ui);
+	overflow-wrap: anywhere;
+}
+.portolan-listen, .portolan-mini button {
+	border: 0;
+	padding: 0;
+	color: var(--accent);
+	background: transparent;
+	cursor: pointer;
+}
+.portolan-listen {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.8125rem;
+	min-height: 44px;
+	font: 600 calc(1rem * var(--font-scale))/1.35 var(--font-ui);
+	vertical-align: middle;
+}
+.portolan-listen [data-label] { text-decoration: underline; text-underline-offset: 3px; }
+.portolan-disc, .portolan-mini .portolan-play {
+	display: inline-grid;
+	place-items: center;
+	width: 34px;
+	height: 34px;
+	border: 1.5px solid currentColor;
+	border-radius: 50%;
+}
+.portolan-disc svg, .portolan-play svg { width: 15px; height: 15px; fill: currentColor; }
+.portolan-time { color: var(--accent); font-size: calc(1rem * var(--font-scale)); vertical-align: middle; }
+.portolan-time:not(:empty)::before { content: '·'; margin-inline: 0.35em; }
+.portolan-presented {
+	margin: 1.1875rem 0 0;
+	color: var(--muted);
+	text-align: center;
+	font: calc(0.9375rem * var(--font-scale))/1.4 var(--font-ui);
+}
+.portolan-notice:empty { display: none; }
+.portolan-notice:not(:empty) { margin: 0.5rem 0 0; color: var(--muted); }
+
+.theme-article-portolan-quarterly :is(.article-header, .note-protected-header) {
+	display: block;
+	margin: 1.125rem 0;
+}
+.theme-article-portolan-quarterly :is(.article-header, .note-protected-header) h1 {
+	margin: 0.35rem 0;
+	font: 600 calc(clamp(1.65rem, 5.6vw, 2.25rem) * var(--font-scale))/1.15 var(--pq-serif);
+	overflow-wrap: anywhere;
+}
+.theme-article-portolan-quarterly .article-meta,
+.theme-article-portolan-quarterly .article-date { display: block; color: var(--muted); }
+.theme-article-portolan-quarterly :is(.article, [data-protected-post]):has(> .portolan-audio) > :is(.article-header, .note-protected-header) {
+	order: 1;
+	border-top: 1px solid var(--line);
+	padding-top: 1rem;
+}
+.theme-article-portolan-quarterly .portolan-audio ~ .article-body ~ *,
+.theme-article-portolan-quarterly .article:has([data-protected-post]) > .page-nav-anchor { order: 2; }
+.theme-article-portolan-quarterly .article-body {
+	margin: 0.9375rem auto 0;
+	width: 100%;
+	max-width: 44ch;
+	font: calc(1.21875rem * var(--font-scale))/1.63 var(--pq-serif);
+	letter-spacing: 0.005em;
+}
+.theme-article-portolan-quarterly .article-body > p:first-of-type::first-letter {
+	float: left;
+	padding: 0.3125rem 0.5rem 0 0;
+	font: 400 calc(4.625rem * var(--font-scale))/0.78 var(--pq-serif);
+}
+.theme-article-portolan-quarterly .note-toc-strip { z-index: 10; position: relative; margin-top: 0.9375rem; }
+.theme-article-portolan-quarterly .note-toc-bar { width: 100%; margin-inline: 0; }
+
+.portolan-mini {
+	position: fixed;
+	z-index: 38;
+	inset: auto 0 0;
+	width: min(100%, var(--pq-width));
+	margin: auto;
+	padding-bottom: env(safe-area-inset-bottom);
+	background: color-mix(in srgb, var(--paper) 95%, transparent);
+	backdrop-filter: saturate(180%) blur(22px);
+	box-shadow: 0 -14px 30px -22px rgb(26 23 20 / 38%);
+}
+.portolan-track { height: 3px; background: var(--line); }
+.portolan-track i { display: block; height: 100%; background: var(--accent); }
+.portolan-mini-row {
+	display: flex;
+	align-items: center;
+	gap: 0.875rem;
+	min-height: 68px;
+	padding: 0.3125rem var(--pq-gutter) 0.3125rem 0.9375rem;
+}
+.portolan-title { flex: 1; min-width: 0; }
+.portolan-title :is(small, strong) {
+	display: block;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+.portolan-title small { color: var(--muted); font-size: calc(0.84375rem * var(--font-scale)); }
+.portolan-title strong { font-size: calc(0.9375rem * var(--font-scale)); }
+.portolan-mini .portolan-play { flex: 0 0 44px; height: 44px; color: var(--ink); }
+.portolan-mini .portolan-close { width: 44px; min-height: 44px; color: var(--muted); }
+.portolan-close svg { width: 21px; height: 21px; vertical-align: middle; }
+body:has([data-portolan-player]) { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }

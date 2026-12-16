@@ -104,7 +104,7 @@ export const giscusCss = (name, mode, { absolute, tmoneyFontPath }) => {
 	assign('prettylights-syntax-markup-ignored-bg', tokens['surface-2']);
 	const radius = { layall: '12px', blog: '8px', minimal: '0px', portfolio: '20px', docs: '6px' }[
 		name
-	];
+	] ?? tokens.radius;
 	const surface = name === 'layall' ? giscusSurface2 : tokens.surface;
 	// Keep the reply footer's last-child margin inside the form, off the darker parent card.
 	const editorSurface =

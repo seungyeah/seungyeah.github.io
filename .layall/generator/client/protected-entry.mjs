@@ -6,5 +6,5 @@ const envelope = readConfig('[data-protected-envelope]');
 if (envelope)
 	mountProtected(
 		envelope,
-		createMarkdown({ href: (value) => config.basePath + value }).renderMarkdown
+		createMarkdown({ href: (value) => config.basePath + value, locale: document.documentElement.lang }).renderMarkdown
 	);

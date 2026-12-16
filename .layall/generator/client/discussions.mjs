@@ -1,5 +1,25 @@
 import { listeners } from './lifecycle.mjs';
 
+const reactionSymbols = {
+	THUMBS_UP: '👍', THUMBS_DOWN: '👎', LAUGH: '😄', HOORAY: '🎉',
+	CONFUSED: '😕', HEART: '❤️', ROCKET: '🚀', EYES: '👀',
+};
+
+function updateCounts(section, discussion) {
+	if (!discussion) return;
+	for (const [field, count] of [
+		['reactionCount', discussion.reactionCount],
+		['commentCount', discussion.totalCommentCount],
+	]) {
+		if (Number.isSafeInteger(count) && count >= 0) section.dataset[field] = String(count);
+	}
+	section.dataset.reactionSummary = Object.entries(reactionSymbols).flatMap(([key, emoji]) => {
+		const count = discussion.reactions?.[key]?.count;
+		return Number.isSafeInteger(count) && count > 0 ? [emoji + ' ' + count] : [];
+	}).join(' · ');
+	section.dispatchEvent(new Event('layall:discussion-counts'));
+}
+
 function discussionTheme(config, root, system) {
 	const name = Object.hasOwn(config.themes, root.dataset.theme) ? root.dataset.theme : 'layall';
 	const mode =
@@ -94,6 +114,7 @@ export function mountProtectedDiscussion(config, host) {
 		)
 			return;
 		const data = event.data.giscus;
+		updateCounts(section, data.discussion);
 		if (
 			data.signOut ||
 			(typeof data.error === 'string' &&
@@ -185,6 +206,7 @@ export function mountDiscussion(config) {
 			!event.data?.giscus
 		)
 			return;
+		updateCounts(holder, event.data.giscus.discussion);
 		if (event.data.giscus.error) {
 			status.hidden = false;
 			status.textContent = '댓글을 불러오지 못했습니다. 잠시 후 페이지를 새로고침해 주세요.';

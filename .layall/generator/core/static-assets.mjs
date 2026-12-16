@@ -15,6 +15,9 @@ export function emitStaticAssets({ resources, write, href }) {
 	const tmoneyFont = emit('tmoney-round-wind', 'woff2', resources.tmoneyFont ?? resources.font);
 	const icon192 = emit('layall-192', 'png', resources.icon192);
 	const icon512 = emit('layall-512', 'png', resources.icon512);
+	const feldsparCover = resources.feldsparCover
+		? emit('feldspar-cover', 'png', resources.feldsparCover)
+		: null;
 	const css = emit('site', 'css', siteCss(resources.styles, href('/' + tmoneyFont)));
 	const noScriptCss = emit('no-script', 'css', resources.noScriptStyles);
 	const site = emit('site', 'js', resources.site);
@@ -30,6 +33,14 @@ export function emitStaticAssets({ resources, write, href }) {
 	const download = emit('download', 'js', resources.download);
 	return {
 		tmoneyFont,
+		feldsparCover,
+		woadCover: resources.woadCover && emit('woad-cover', 'png', resources.woadCover),
+		editorialCovers: Object.fromEntries(Object.entries(resources.editorialCovers ?? {}).map(([name, bytes]) => [
+			name, emit(name + '-cover', 'png', bytes),
+		])),
+		brumalArt: Object.fromEntries(Object.entries(resources.brumalArt ?? {}).map(([name, bytes]) => [
+			name, emit('brumal-' + name, 'png', bytes),
+		])),
 		icon192,
 		icon512,
 		css,

@@ -197,7 +197,24 @@
   var js = (value) => JSON.stringify(value).replace(/</g, "\\u003c");
 
   // render/theme-data.mjs
-  var themeOrder = ["layall", "blog", "minimal", "portfolio", "docs"];
+  var names = {
+    layall: "청록",
+    blog: "초록",
+    minimal: "차콜",
+    portfolio: "올리브",
+    docs: "파랑",
+    norda: "Norda",
+    "static-site-search": "Static Site Search",
+    feldspar: "Feldspar",
+    brumal: "Brumal",
+    sirocco: "Sirocco",
+    "portolan-quarterly": "Portolan Quarterly",
+    comfrey: "Comfrey",
+    "woad-markets": "Woad Markets",
+    contour: "Contour",
+    quadrat: "Quadrat"
+  };
+  var themeOrder = Object.keys(names);
   var themeNames = new Set(themeOrder);
   var tokenSets = {
     root: {
@@ -285,6 +302,246 @@
       "accent-soft": "#e5f1fb",
       content: "1380px"
     },
+    norda: {
+      "font-ui": '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif',
+      paper: "#ffffff",
+      surface: "#ffffff",
+      "surface-2": "#f5f5f6",
+      ink: "#111114",
+      muted: "#67676e",
+      line: "#e7e7ea",
+      accent: "#b73c26",
+      "accent-soft": "#ffede9",
+      "norda-dot": "#ff5a3c",
+      shadow: "none",
+      radius: "0px",
+      content: "58rem"
+    },
+    nordaDark: {
+      paper: "#151518",
+      surface: "#1c1c20",
+      "surface-2": "#25252b",
+      ink: "#f5f5f6",
+      muted: "#b1b1ba",
+      line: "#39393f",
+      accent: "#ff927b",
+      shadow: "none"
+    },
+    "static-site-search": {
+      paper: "#f7f4ee",
+      surface: "#fbfaf5",
+      "surface-2": "#ece7da",
+      ink: "#1c1c17",
+      muted: "#716b5e",
+      line: "#e4ddcd",
+      accent: "#47684f",
+      "accent-soft": "#e7ece2",
+      "chip-ink": "#3c5a44",
+      "chip-line": "#d3ddcc",
+      radius: "14px"
+    },
+    "static-site-searchDark": {
+      paper: "#201f1b",
+      surface: "#292822",
+      "surface-2": "#35342c",
+      ink: "#f4f1e8",
+      muted: "#bcb6a8",
+      line: "#464438",
+      accent: "#b5cba9",
+      "accent-soft": "#323b30",
+      "chip-ink": "#c3d7b9",
+      "chip-line": "#4d5b49"
+    },
+    "woad-markets": {
+      "font-ui": '-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,"Helvetica Neue",Arial,sans-serif',
+      paper: "#fffcf6",
+      surface: "#fffcf6",
+      "surface-2": "#e2dcce",
+      ink: "#211c11",
+      "woad-body": "#3c3525",
+      "woad-down": "#ad3f30",
+      muted: "#766b56",
+      line: "#d5cfc2",
+      accent: "#1f6f8b",
+      "accent-soft": "#e5eef0",
+      radius: "4px"
+    },
+    "woad-marketsDark": {
+      paper: "#231f17",
+      surface: "#2c271e",
+      "surface-2": "#3c362a",
+      ink: "#f9f5eb",
+      "woad-body": "#e1dacb",
+      "woad-down": "#f09a89",
+      muted: "#beb5a4",
+      line: "#524a3c",
+      accent: "#8bcce1"
+    },
+    quadrat: {
+      paper: "#f6fdfe",
+      surface: "#f6fdfe",
+      "surface-2": "#dae7ea",
+      ink: "#171d1e",
+      muted: "#485254",
+      line: "rgba(23,29,30,.13)",
+      accent: "#365d55",
+      "accent-soft": "#d8e9e4",
+      "quadrat-band": "#a3c2b9",
+      "quadrat-band-ink": "#0c2226",
+      shadow: "none",
+      radius: "4px"
+    },
+    quadratDark: {
+      paper: "#182124",
+      surface: "#1f2a2d",
+      "surface-2": "#29383b",
+      ink: "#eff7f8",
+      muted: "#bacbcd",
+      line: "#435458",
+      accent: "#b1d6ca",
+      "quadrat-band": "#364f49",
+      "quadrat-band-ink": "#f0faf6",
+      shadow: "none"
+    },
+    contour: {
+      paper: "#fdf3f4",
+      surface: "#fff9fa",
+      "surface-2": "#ecdbde",
+      ink: "#1a1112",
+      muted: "#745b5f",
+      "contour-secondary": "#4f393c",
+      line: "rgba(26,17,18,.14)",
+      accent: "#2f5d70",
+      "accent-soft": "#e1e9eb",
+      shadow: "none",
+      radius: "5px"
+    },
+    contourDark: {
+      paper: "#211a1c",
+      surface: "#2c2326",
+      "surface-2": "#382d30",
+      ink: "#f8edef",
+      muted: "#c5afb4",
+      "contour-secondary": "#ddcacf",
+      line: "#59484d",
+      accent: "#a4cfdf",
+      shadow: "none"
+    },
+    comfrey: {
+      "font-ui": '-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,"Helvetica Neue",Arial,sans-serif',
+      paper: "#f8f5fd",
+      surface: "#fcfaff",
+      "surface-2": "#ddd3ee",
+      ink: "#18151c",
+      "comfrey-secondary": "#595363",
+      muted: "#756b82",
+      line: "#d4cfdb",
+      accent: "#a55d1d",
+      "accent-soft": "#f2e7dc",
+      radius: "4px",
+      shadow: "0 1px 2px rgb(24 21 28 / 4%)"
+    },
+    comfreyDark: {
+      paper: "#221f29",
+      surface: "#2a2631",
+      "surface-2": "#3d3649",
+      ink: "#f7f3fb",
+      "comfrey-secondary": "#d9d1e2",
+      muted: "#b9afc6",
+      line: "#494151",
+      accent: "#e6ad74"
+    },
+    "portolan-quarterly": {
+      "font-ui": '-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,system-ui,sans-serif',
+      paper: "#faf7f1",
+      surface: "#f7f3ec",
+      "surface-2": "#ece7de",
+      ink: "#1a1714",
+      muted: "#696258",
+      line: "#dcd6ca",
+      accent: "#0f5f6e",
+      "accent-soft": "#dde9e6",
+      shadow: "0 1px 2px rgb(26 23 20 / 5%), 0 18px 34px -24px rgb(26 23 20 / 30%)",
+      radius: "3px"
+    },
+    "portolan-quarterlyDark": {
+      paper: "#211f1b",
+      surface: "#282620",
+      "surface-2": "#312e27",
+      ink: "#f6f1e6",
+      muted: "#bfb7aa",
+      line: "#484238",
+      accent: "#8bc5cc"
+    },
+    sirocco: {
+      "font-ui": '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif',
+      paper: "#f6f7f6",
+      surface: "#fdfdfc",
+      "surface-2": "#e4e7e6",
+      ink: "#14181a",
+      "sirocco-body": "#23292b",
+      muted: "#626b6d",
+      line: "#dadddc",
+      accent: "#1f5652",
+      "accent-soft": "#dce7e4",
+      shadow: "0 8px 20px -8px rgb(16 22 24 / 28%), 0 2px 5px -2px rgb(16 22 24 / 16%)",
+      radius: "7px"
+    },
+    siroccoDark: {
+      paper: "#1b2021",
+      surface: "#2a3031",
+      "surface-2": "#35403f",
+      ink: "#f3f5f3",
+      "sirocco-body": "#e4e9e6",
+      muted: "#b2bdbb",
+      line: "#404947",
+      accent: "#a6cfc4"
+    },
+    brumal: {
+      "font-ui": '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif',
+      paper: "#fbf9f6",
+      surface: "#fbf9f6",
+      "surface-2": "#e4e9ec",
+      ink: "#1b1814",
+      "brumal-body": "#35302a",
+      muted: "#6f6a61",
+      line: "#e1dfd9",
+      accent: "#34655a",
+      "accent-soft": "#dfeae5",
+      radius: "14px",
+      shadow: "none"
+    },
+    brumalDark: {
+      paper: "#1d2325",
+      surface: "#242b2e",
+      "surface-2": "#323c40",
+      ink: "#f5f3ef",
+      "brumal-body": "#e1dfda",
+      muted: "#b6c0c1",
+      line: "#424d50",
+      accent: "#a0c9ba",
+      shadow: "none"
+    },
+    feldspar: {
+      paper: "#f4f3ef",
+      surface: "#fbfaf7",
+      "surface-2": "#e5e4df",
+      ink: "#191919",
+      muted: "#65635e",
+      line: "#d5d4ce",
+      accent: "#375b4b",
+      "accent-soft": "#e0e7db",
+      radius: "18px"
+    },
+    feldsparDark: {
+      paper: "#20211f",
+      surface: "#292b27",
+      "surface-2": "#363833",
+      ink: "#f3f2ed",
+      muted: "#b9bab2",
+      line: "#4c5048",
+      accent: "#adc8b4"
+    },
     layallDark: {
       paper: "#17262d",
       surface: "#21343b",
@@ -297,13 +554,22 @@
       shadow: "0 22px 58px rgba(0,0,0,.28)"
     }
   };
-  var names = { layall: "청록", blog: "초록", minimal: "차콜", portfolio: "올리브", docs: "파랑" };
   var darkAccents = {
     layall: tokenSets.layallDark.accent,
     blog: "#8dcca4",
     minimal: "#d8d8d2",
     portfolio: "#b3c69d",
-    docs: "#9ac4e9"
+    docs: "#9ac4e9",
+    norda: tokenSets.nordaDark.accent,
+    "static-site-search": tokenSets["static-site-searchDark"].accent,
+    feldspar: tokenSets.feldsparDark.accent,
+    brumal: tokenSets.brumalDark.accent,
+    sirocco: tokenSets.siroccoDark.accent,
+    comfrey: tokenSets.comfreyDark.accent,
+    contour: tokenSets.contourDark.accent,
+    quadrat: tokenSets.quadratDark.accent,
+    "woad-markets": tokenSets["woad-marketsDark"].accent,
+    "portolan-quarterly": tokenSets["portolan-quarterlyDark"].accent
   };
   var palettes = Object.fromEntries(
     themeOrder.map((name) => [
@@ -324,7 +590,7 @@
       throw new Error("unknown theme");
     const tokens = { ...tokenSets.root, ...tokenSets[name] };
     if (mode === "dark") {
-      Object.assign(tokens, tokenSets.dark, name === "layall" ? tokenSets.layallDark : {});
+      Object.assign(tokens, tokenSets.dark, tokenSets[name + "Dark"]);
       Object.assign(tokens, darkAccentTokens(name, tokens.surface));
     }
     return tokens;
@@ -1109,7 +1375,7 @@
         } catch {
         }
         if (books.some((node) => node.id === hash)) show("books", hash);
-        else if (!hash) show("overview");
+        else if (!hash) show(home.dataset.blogDefaultTab || "overview");
         else if (tabs.some((node) => node.dataset.blogTab === hash)) show(hash);
         else if ([...home.querySelectorAll(".home-introduction [id]")].some(
           (node) => node.id === hash
@@ -1216,6 +1482,30 @@
   }
 
   // client/discussions.mjs
+  var reactionSymbols = {
+    THUMBS_UP: "👍",
+    THUMBS_DOWN: "👎",
+    LAUGH: "😄",
+    HOORAY: "🎉",
+    CONFUSED: "😕",
+    HEART: "❤️",
+    ROCKET: "🚀",
+    EYES: "👀"
+  };
+  function updateCounts(section, discussion) {
+    if (!discussion) return;
+    for (const [field, count] of [
+      ["reactionCount", discussion.reactionCount],
+      ["commentCount", discussion.totalCommentCount]
+    ]) {
+      if (Number.isSafeInteger(count) && count >= 0) section.dataset[field] = String(count);
+    }
+    section.dataset.reactionSummary = Object.entries(reactionSymbols).flatMap(([key, emoji]) => {
+      const count = discussion.reactions?.[key]?.count;
+      return Number.isSafeInteger(count) && count > 0 ? [emoji + " " + count] : [];
+    }).join(" · ");
+    section.dispatchEvent(new Event("layall:discussion-counts"));
+  }
   function discussionTheme(config2, root, system) {
     const name = Object.hasOwn(config2.themes, root.dataset.theme) ? root.dataset.theme : "layall";
     const mode = root.dataset.colorMode === "dark" || root.dataset.colorMode === "system" && system.matches ? "dark" : "light";
@@ -1265,6 +1555,7 @@
     events.on(window, "message", (event) => {
       if (disposed || event.origin !== "https://giscus.app" || event.source !== frame()?.contentWindow || !event.data?.giscus)
         return;
+      updateCounts(holder, event.data.giscus.discussion);
       if (event.data.giscus.error) {
         status.hidden = false;
         status.textContent = "댓글을 불러오지 못했습니다. 잠시 후 페이지를 새로고침해 주세요.";
@@ -1369,10 +1660,13 @@
     });
     return groups;
   }
+  function postDirectory(current) {
+    const path = current.endsWith("/index.html") ? current.slice(0, -10) : current;
+    return path.endsWith("/") ? path : path + "/";
+  }
   function bookNeighbors(books, current, postPrefix, origin) {
     const groups = bookGroups(books, postPrefix, origin);
-    let pathname = current.endsWith("/index.html") ? current.slice(0, -10) : current;
-    if (!pathname.endsWith("/")) pathname += "/";
+    const pathname = postDirectory(current);
     const group = groups.find((book) => book.some((entry) => entry.href === pathname));
     const index = group?.findIndex((entry) => entry.href === pathname) ?? -1;
     return index < 0 ? null : { entries: group, index, prev: group[index - 1] ?? null, next: group[index + 1] ?? null };
@@ -1645,6 +1939,744 @@
     };
   }
 
+  // client/reader-library.mjs
+  function readerLibrary(window2, home, title) {
+    const base = new URL(home).pathname.replace(/\/?$/, "/");
+    const prefix = "layall:feldspar:v1:" + base + ":";
+    const path = postDirectory(window2.location.pathname);
+    const key = prefix + path;
+    function read(storageKey = key) {
+      const raw = window2.localStorage.getItem(storageKey);
+      if (!raw) return null;
+      let entry;
+      try {
+        entry = JSON.parse(raw);
+      } catch {
+        return null;
+      }
+      if (typeof entry?.title !== "string" || !Array.isArray(entry.groups)) return null;
+      return {
+        title: entry.title,
+        bookmark: entry.bookmark === true,
+        groups: entry.groups.filter((name) => typeof name === "string" && name.length > 0)
+      };
+    }
+    function change(name = "", add = false) {
+      const entry = read(key) || { bookmark: false, groups: [] };
+      entry.title = title;
+      if (!name) entry.bookmark = !entry.bookmark;
+      else if (entry.groups.includes(name)) {
+        if (!add) entry.groups = entry.groups.filter((item) => item !== name);
+      } else entry.groups.push(name);
+      if (entry.bookmark || entry.groups.length) window2.localStorage.setItem(key, JSON.stringify(entry));
+      else window2.localStorage.removeItem(key);
+      return entry;
+    }
+    return { base, prefix, read, change };
+  }
+
+  // client/reader-bookmark.mjs
+  function mountReaderBookmark(button, status, window2, home, title) {
+    const library = readerLibrary(window2, home, title);
+    const events = listeners();
+    const sync = (toggle = false) => {
+      try {
+        const entry = toggle ? library.change() : library.read();
+        button.setAttribute("aria-pressed", String(!!entry?.bookmark));
+        status.textContent = "";
+      } catch {
+        if (toggle) status.textContent = "북마크를 저장할 수 없습니다.";
+      }
+    };
+    button.hidden = false;
+    sync();
+    events.on(button, "click", () => sync(true));
+    events.on(window2, "storage", (event) => {
+      if (event.key === null || event.key.startsWith(library.prefix)) sync();
+    });
+    events.on(window2, "pageshow", () => sync());
+    return () => {
+      events.dispose();
+      button.hidden = true;
+      status.textContent = "";
+    };
+  }
+
+  // client/brumal-reader.mjs
+  function mountBrumalBookmark(scope, { document: document2, window: window2 }) {
+    const button = scope.querySelector("[data-brumal-bookmark]");
+    if (!button) return () => {
+    };
+    const home = document2.querySelector(".site-header .brand").href;
+    const title = scope.hasAttribute("data-protected-post") ? "보호된 글" : scope.querySelector("h1").textContent;
+    return mountReaderBookmark(button, scope.querySelector(".brumal-status"), window2, home, title);
+  }
+  function mountBrumalRelated(article, config2, { document: document2, window: window2 }) {
+    const host = article?.querySelector("[data-brumal-related]");
+    if (!host) return null;
+    let active = false;
+    let rendered = false;
+    let generation = 0;
+    let observer, controller;
+    const fallback = host.querySelector("a");
+    const fill = async (request) => {
+      let entries;
+      try {
+        controller = new AbortController();
+        const response = await window2.fetch(host.dataset.brumalRelated, {
+          mode: "same-origin",
+          credentials: "omit",
+          redirect: "error",
+          cache: "no-cache",
+          signal: controller.signal
+        });
+        if (!response.ok) return;
+        entries = await response.json();
+      } catch {
+        return;
+      }
+      if (request !== generation || !active || !Array.isArray(entries)) return;
+      const rows = [];
+      const current = postDirectory(window2.location.pathname);
+      const index = entries.findIndex((entry) => entry?.href === current);
+      for (let offset = 1; offset <= entries.length; offset++) {
+        const entry = entries[(index + offset) % entries.length];
+        if (!entry || entry.href === current || typeof entry.title !== "string") continue;
+        const link = document2.createElement("a");
+        try {
+          link.href = navigationPath(entry.href, config2.postPrefix, window2.location.origin);
+        } catch {
+          continue;
+        }
+        link.className = "brumal-row";
+        const thumbnail = document2.createElement("span");
+        thumbnail.className = "brumal-thumb";
+        if (typeof entry.thumbnail === "string" && entry.thumbnail.startsWith(config2.homeUrl + "assets/posts/")) {
+          const image = document2.createElement("img");
+          image.alt = "";
+          image.loading = "lazy";
+          image.src = entry.thumbnail;
+          thumbnail.append(image);
+        }
+        const copy3 = document2.createElement("span");
+        const title = document2.createElement("strong");
+        title.textContent = entry.title;
+        copy3.append(title);
+        if (typeof entry.excerpt === "string" && entry.excerpt) {
+          const excerpt = document2.createElement("small");
+          excerpt.textContent = entry.excerpt;
+          copy3.append(excerpt);
+        }
+        link.append(thumbnail, copy3);
+        rows.push(link);
+        if (rows.length === 3) break;
+      }
+      host.replaceChildren(...rows);
+      host.hidden = !rows.length;
+      rendered = true;
+    };
+    const dispose = () => {
+      generation++;
+      controller?.abort();
+      observer?.disconnect();
+      observer = null;
+      active = false;
+    };
+    return {
+      refresh() {
+        const enabled = document2.documentElement.dataset.theme === "brumal";
+        if (enabled === active) return;
+        if (!enabled) return dispose();
+        active = true;
+        if (rendered) return;
+        const request = ++generation;
+        if (!window2.IntersectionObserver) {
+          void fill(request);
+        } else {
+          observer = new window2.IntersectionObserver((entries) => {
+            if (request !== generation || !entries.some((entry) => entry.isIntersecting)) return;
+            observer.disconnect();
+            void fill(request);
+          }, { rootMargin: "320px" });
+          observer.observe(host);
+        }
+      },
+      dispose() {
+        dispose();
+        host.replaceChildren(fallback);
+        host.hidden = false;
+      }
+    };
+  }
+
+  // client/narration.mjs
+  function nextPhrase(text, start) {
+    const rest = text.slice(start, start + 180).replace(/[\uD800-\uDBFF]$/, "");
+    if (start + rest.length === text.length) return rest;
+    const sentence = rest.match(/^.*[.!?。！？]\s*/u);
+    const word = rest.match(/^.*\s+/u);
+    return sentence?.[0] || word?.[0] || rest || text[start];
+  }
+  function createNarration({ window: window2, text, language, deviceOnly, position = 0, onChange, onError }) {
+    const speech = window2.speechSynthesis;
+    if (!speech || !window2.SpeechSynthesisUtterance || !text.length) return null;
+    let cursor = position >= 0 && position < text.length ? position : 0;
+    let current = null;
+    let complete = false;
+    const changed = () => onChange({ position: cursor, playing: !!current, complete });
+    const stop = (reset = false) => {
+      const speaking = !!current;
+      current = null;
+      if (speaking) speech.cancel();
+      if (reset) {
+        cursor = 0;
+        complete = false;
+      }
+      changed();
+    };
+    const play = () => {
+      if (current) return;
+      const voice = deviceOnly && speech.getVoices().find(
+        (item) => item.localService && item.lang.toLowerCase().split(/[-_]/)[0] === language.toLowerCase().split(/[-_]/)[0]
+      );
+      if (deviceOnly && !voice) return onError("voice");
+      if (complete) {
+        cursor = 0;
+        complete = false;
+      }
+      const next = () => {
+        while (cursor < text.length && /\s/u.test(text[cursor])) cursor++;
+        if (cursor >= text.length) {
+          current = null;
+          complete = true;
+          changed();
+          return;
+        }
+        const start = cursor;
+        const phrase = nextPhrase(text, start);
+        const utterance = new window2.SpeechSynthesisUtterance(phrase);
+        utterance.lang = language;
+        if (voice) utterance.voice = voice;
+        current = utterance;
+        utterance.onboundary = (event) => {
+          if (current !== utterance || !Number.isInteger(event.charIndex)) return;
+          cursor = start + Math.min(phrase.length, Math.max(0, event.charIndex));
+          changed();
+        };
+        utterance.onend = () => {
+          if (current !== utterance) return;
+          cursor = start + phrase.length;
+          next();
+        };
+        const fail = () => {
+          if (current !== utterance) return;
+          current = null;
+          changed();
+          onError("speech");
+        };
+        utterance.onerror = fail;
+        changed();
+        try {
+          speech.speak(utterance);
+        } catch {
+          fail();
+        }
+      };
+      next();
+    };
+    window2.addEventListener("pagehide", stopOnHide);
+    function stopOnHide() {
+      stop();
+    }
+    changed();
+    return {
+      toggle() {
+        if (current) stop();
+        else play();
+      },
+      stop,
+      dispose() {
+        window2.removeEventListener("pagehide", stopOnHide);
+        stop();
+      }
+    };
+  }
+  function narrationText(body) {
+    return body.innerText.replace(/\s+/gu, " ").trim();
+  }
+
+  // client/reader-actions.mjs
+  var symbols = {
+    headphones: '<path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="2" y="12" width="5" height="9" rx="2.5"/><rect x="17" y="12" width="5" height="9" rx="2.5"/>',
+    pause: '<path fill="currentColor" stroke="none" d="M6 4h4v16H6zm8 0h4v16h-4z"/>',
+    close: '<path d="m5 5 14 14M19 5 5 19"/>',
+    arrowBack: '<path d="M20 12H4m7-7-7 7 7 7"/>',
+    previous: '<path d="m15 3-9 9 9 9"/>',
+    listen: '<path d="m5 3 15 9-15 9z"/>',
+    stop: '<rect x="5" y="5" width="14" height="14" rx="1"/>',
+    more: '<g fill="currentColor" stroke="none"><circle cx="3" cy="12" r="2.25"/><circle cx="12" cy="12" r="2.25"/><circle cx="21" cy="12" r="2.25"/></g>',
+    remove: '<path d="M3 6h18M9 6V3h6v3M5 7l1 14h12l1-14M10 10v7m4-7v7"/>',
+    archive: '<rect x="3" y="3" width="18" height="5" rx="1"/><path d="M5 8v12h14V8M9 12h6"/>',
+    back: '<path d="m5 9 7 7 7-7"/>',
+    comment: '<path d="M21 11.3c0 4.7-4 8.3-9 8.3a10 10 0 0 1-3.4-.6L3 21l1.5-5A7.8 7.8 0 0 1 3 11.3C3 6.7 7 3 12 3s9 3.7 9 8.3Z"/>',
+    reaction: '<path d="m4 13 3.3 2.8-3.6-6.3a1.3 1.3 0 0 1 2.2-1.4l3.6 5.3-3.8-7a1.3 1.3 0 0 1 2.3-1.3l4.3 6.8-2.9-6.4a1.3 1.3 0 0 1 2.3-1.1l4.5 8.1.2-3.6a1.4 1.4 0 0 1 2.8.2l-.1 5a7 7 0 0 1-11.3 5.3l-5.3-4.6A1.3 1.3 0 0 1 4 13Z"/><path d="m16 2 1-1m2 4 2-1"/>',
+    bookmark: '<path d="M6 3.5h12v17l-6-4-6 4z"/>',
+    link: '<path d="m9 15 6-6m-3-2 2-2a4.3 4.3 0 0 1 6.1 6.1l-3.5 3.5a4.3 4.3 0 0 1-6.1 0m1.5 2.4-2 2a4.3 4.3 0 0 1-6.1-6.1l3.5-3.5a4.3 4.3 0 0 1 6.1 0"/>',
+    muted: '<path d="M3 9h4l5-4v14l-5-4H3zM16 9l5 6m0-6-5 6"/>',
+    sound: '<path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>',
+    share: '<path d="M12 15V3m-5 5 5-5 5 5M4.5 14v5a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5"/>',
+    video: '<rect x="3" y="5" width="18" height="14" rx="3"/><path fill="currentColor" stroke="none" d="m10 9 5 3-5 3z"/>',
+    collection: '<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><path d="M17 14v6m-3-3h6"/>'
+  };
+  var readerIcon = (name) => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${symbols[name]}</svg>`;
+  function articleDiscussion(scope) {
+    const section = scope.querySelector(".discussion-thread");
+    return section?.querySelector(".giscus, iframe.giscus-frame") ? section : null;
+  }
+  function focusArticleDiscussion(section) {
+    const frame = section.querySelector("iframe.giscus-frame");
+    if (!frame) section.tabIndex = -1;
+    section.scrollIntoView({ block: "start" });
+    (frame || section).focus({ preventScroll: true });
+  }
+  function mountReaderShare(button, window2, title, notify, copyButton) {
+    let disposed = false;
+    const url = window2.location.origin + postDirectory(window2.location.pathname);
+    const english = /^en\b/i.test(window2.document?.documentElement.lang);
+    const copyLink = async () => {
+      try {
+        await window2.navigator.clipboard.writeText(url);
+        if (!disposed) notify(english ? "Link copied." : "글 주소를 복사했습니다.");
+      } catch {
+        if (!disposed) window2.prompt(english ? "Article link" : "공유할 글 주소", url);
+      }
+    };
+    const share = async () => {
+      if (window2.navigator.share) {
+        try {
+          await window2.navigator.share({ title, url });
+          return;
+        } catch (error) {
+          if (disposed || error.name === "AbortError") return;
+        }
+      }
+      await copyLink();
+    };
+    copyButton?.addEventListener("click", copyLink);
+    button.addEventListener("click", share);
+    return () => {
+      disposed = true;
+      copyButton?.removeEventListener("click", copyLink);
+      button.removeEventListener("click", share);
+    };
+  }
+
+  // client/article-speech.mjs
+  function mountArticleSpeech(button, body, { document: document2, window: window2 }, protectedPost, notify) {
+    const language = document2.documentElement.lang;
+    const english = /^en\b/i.test(language);
+    const labels = english ? { start: "Listen to article", stop: "Stop reading", voice: "No on-device voice for this language.", speech: "Unable to read this article." } : { start: "본문 듣기", stop: "읽기 중지", voice: "이 언어의 기기 음성이 없습니다.", speech: "본문을 읽을 수 없습니다." };
+    let active;
+    const narration = createNarration({
+      window: window2,
+      text: narrationText(body),
+      language,
+      deviceOnly: protectedPost,
+      onChange({ playing }) {
+        if (active === playing) return;
+        active = playing;
+        const label = playing ? labels.stop : labels.start;
+        button.innerHTML = readerIcon(playing ? "stop" : "listen");
+        button.title = label;
+        button.setAttribute("aria-label", label);
+        button.setAttribute("aria-pressed", String(playing));
+      },
+      onError(reason) {
+        notify(labels[reason]);
+      }
+    });
+    if (!narration) {
+      button.hidden = true;
+      return () => {
+      };
+    }
+    const toggle = () => {
+      if (active) narration.stop(true);
+      else narration.toggle();
+    };
+    button.addEventListener("click", toggle);
+    return () => {
+      button.removeEventListener("click", toggle);
+      narration.dispose();
+    };
+  }
+
+  // client/essay-toolbar.mjs
+  function mountEssayToolbar(scope, document2, theme) {
+    const header = document2.querySelector(".site-header .header-inner");
+    const menu = header.querySelector("[data-nav-toggle]");
+    const home = header.querySelector(".brand").href;
+    const english = /^en\b/i.test(document2.documentElement.lang);
+    const back = document2.createElement("a");
+    back.className = theme + "-back";
+    back.href = scope.querySelector(".article-meta a")?.href || home;
+    back.setAttribute("aria-label", english ? "Back to articles" : "글 목록으로");
+    back.innerHTML = readerIcon("previous");
+    header.prepend(back);
+    const tools = document2.createElement("div");
+    tools.className = theme + "-tools";
+    menu.before(tools);
+    const menuIcon = document2.createElement("span");
+    menuIcon.innerHTML = readerIcon("more");
+    const menuLabel = menu.getAttribute("aria-label");
+    menu.setAttribute("aria-label", english ? "More" : "더 보기");
+    menu.append(menuIcon);
+    return {
+      back,
+      tools,
+      home,
+      dispose() {
+        back.remove();
+        tools.remove();
+        menuIcon.remove();
+        if (menuLabel === null) menu.removeAttribute("aria-label");
+        else menu.setAttribute("aria-label", menuLabel);
+      }
+    };
+  }
+
+  // client/comfrey-reader.mjs
+  function mountDiscussionActions(scope, row, labels, locale, events) {
+    const discussion = articleDiscussion(scope);
+    if (!discussion) return;
+    row.insertAdjacentHTML("afterbegin", `<details class="comfrey-reactions">
+		<summary aria-label="${labels.reactions}">${readerIcon("reaction")}<span></span></summary>
+		<div class="comfrey-reaction-menu"><p></p><button type="button">${labels.react}</button></div>
+	</details><button type="button" data-comments aria-label="${labels.comments}">${readerIcon("comment")}<span></span></button>`);
+    const details = row.querySelector("details");
+    const summary = details.querySelector("summary");
+    const comments = row.querySelector("[data-comments]");
+    const format = new Intl.NumberFormat(locale, { notation: "compact" });
+    const breakdown = details.querySelector("p");
+    const update = () => {
+      breakdown.textContent = discussion.dataset.reactionSummary || "";
+      for (const [control, label, count] of [
+        [summary, labels.reactions, discussion.dataset.reactionCount],
+        [comments, labels.comments, discussion.dataset.commentCount]
+      ]) {
+        if (count === void 0) continue;
+        control.querySelector("span").textContent = format.format(Number(count));
+        control.setAttribute("aria-label", label + " · " + count);
+      }
+    };
+    const openDiscussion = () => {
+      details.open = false;
+      focusArticleDiscussion(discussion);
+    };
+    events.on(discussion, "layall:discussion-counts", update);
+    events.on(details.querySelector("button"), "click", openDiscussion);
+    events.on(comments, "click", openDiscussion);
+    events.on(row.ownerDocument, "click", (event) => {
+      if (details.open && !details.contains(event.target)) details.open = false;
+    });
+    events.on(row.ownerDocument, "keydown", (event) => {
+      if (details.open && event.key === "Escape") {
+        details.open = false;
+        summary.focus();
+      }
+    });
+    update();
+  }
+  function mountComfreyReader(scope, body, platform) {
+    const { document: document2, window: window2 } = platform;
+    const english = /^en\b/i.test(document2.documentElement.lang);
+    const labels = english ? { tools: "Article actions", reactions: "Reactions", react: "Leave a reaction", comments: "Comments", save: "Bookmark", share: "Share article", listen: "Listen to article" } : { tools: "글 도구", reactions: "반응", react: "반응 남기기", comments: "댓글", save: "북마크", share: "글 공유", listen: "본문 듣기" };
+    const isPrivate = scope.hasAttribute("data-protected-post");
+    const title = isPrivate ? english ? "Protected article" : "보호된 글" : scope.querySelector("h1").textContent;
+    const toolbar = mountEssayToolbar(scope, document2, "comfrey");
+    toolbar.tools.innerHTML = `<button type="button" aria-label="${labels.listen}">${readerIcon("listen")}</button>`;
+    const row = document2.createElement("div");
+    row.className = "comfrey-actions";
+    row.setAttribute("role", "group");
+    row.setAttribute("aria-label", labels.tools);
+    row.innerHTML = `<button type="button" data-bookmark aria-label="${labels.save}">${readerIcon("bookmark")}</button>
+		<button type="button" data-share aria-label="${labels.share}">${readerIcon("share")}</button><span role="status"></span>`;
+    body.after(row);
+    const events = listeners();
+    mountDiscussionActions(scope, row, labels, english ? "en" : "ko", events);
+    const status = row.querySelector("[role=status]");
+    let timeout;
+    const notify = (message) => {
+      window2.clearTimeout(timeout);
+      status.textContent = message;
+      timeout = window2.setTimeout(() => {
+        status.textContent = "";
+      }, 3e3);
+    };
+    const closeSpeech = mountArticleSpeech(toolbar.tools.firstElementChild, body, platform, isPrivate, notify);
+    const closeBookmark = mountReaderBookmark(row.querySelector("[data-bookmark]"), status, window2, toolbar.home, title);
+    const closeShare = mountReaderShare(row.querySelector("[data-share]"), window2, title, notify);
+    return {
+      dispose() {
+        closeSpeech();
+        closeBookmark();
+        closeShare();
+        events.dispose();
+        window2.clearTimeout(timeout);
+        row.remove();
+        toolbar.dispose();
+      }
+    };
+  }
+
+  // client/reader-collections.mjs
+  function mountReaderCollections({ document: document2, window: window2, host, home, title, bookmark, collections, removeBookmark, notify }) {
+    const events = listeners();
+    const library = readerLibrary(window2, home, title);
+    const { base, prefix, read } = library;
+    const dialog = document2.createElement("dialog");
+    dialog.className = "reader-collections";
+    dialog.setAttribute("aria-label", "컬렉션");
+    dialog.innerHTML = `<header><h2>컬렉션</h2><form method="dialog"><button aria-label="닫기">×</button></form></header>
+		<label>컬렉션 선택<select></select></label>
+		<button type="button" data-membership></button>
+		<ul></ul>
+		<form data-create><label>새 컬렉션 이름<input required maxlength="60" autocomplete="off"></label><button>만들고 추가</button></form>
+		<p role="status"></p>`;
+    host.append(dialog);
+    const select = dialog.querySelector("select");
+    const list = dialog.querySelector("ul");
+    const membership = dialog.querySelector("[data-membership]");
+    const form = dialog.querySelector("[data-create]");
+    const input = form.querySelector("input");
+    const status = dialog.querySelector("[role=status]");
+    const defaultGroup = "읽기 목록";
+    let group = defaultGroup;
+    function sync() {
+      const storage = window2.localStorage;
+      const current = read();
+      bookmark.setAttribute("aria-pressed", String(!!current?.bookmark));
+      if (removeBookmark) removeBookmark.hidden = !current?.bookmark;
+      if (!dialog.open) return;
+      const groups = /* @__PURE__ */ new Set([defaultGroup]);
+      if (group) groups.add(group);
+      const posts = [];
+      for (let i = 0; i < storage.length; i++) {
+        const itemKey = storage.key(i);
+        if (!itemKey?.startsWith(prefix)) continue;
+        let pathname;
+        try {
+          pathname = navigationPath(itemKey.slice(prefix.length), base + "posts/", window2.location.origin);
+        } catch {
+          continue;
+        }
+        const entry = read(itemKey);
+        if (!entry) continue;
+        for (const name of entry.groups) groups.add(name);
+        if (group ? entry.groups.includes(group) : entry.bookmark) posts.push({ pathname, ...entry });
+      }
+      select.replaceChildren();
+      for (const name of ["", ...groups]) {
+        const option = document2.createElement("option");
+        option.value = name;
+        option.textContent = name || "북마크";
+        select.append(option);
+      }
+      select.value = group;
+      const saved = group ? current?.groups.includes(group) : current?.bookmark;
+      membership.textContent = saved ? "이 글 빼기" : "이 글 추가";
+      list.replaceChildren();
+      for (const post of posts) {
+        const row = document2.createElement("li");
+        const link = document2.createElement("a");
+        link.href = post.pathname;
+        link.textContent = post.title;
+        row.append(link);
+        list.append(row);
+      }
+      status.textContent = posts.length ? "" : "저장한 글이 없습니다.";
+    }
+    function storageAction(action) {
+      try {
+        action();
+      } catch {
+        const message = "브라우저 저장소를 사용할 수 없습니다.";
+        if (dialog.open) status.textContent = message;
+        else notify(message);
+      }
+    }
+    function change(name, add) {
+      library.change(name, add);
+      sync();
+    }
+    events.on(bookmark, "click", () => storageAction(() => change("")));
+    events.on(removeBookmark, "click", () => storageAction(() => {
+      if (read()?.bookmark) change("");
+      else sync();
+      bookmark.focus({ preventScroll: true });
+    }));
+    events.on(window2, "pageshow", () => storageAction(sync));
+    events.on(collections, "click", () => {
+      dialog.showModal();
+      storageAction(sync);
+    });
+    events.on(select, "change", () => {
+      group = select.value;
+      storageAction(sync);
+    });
+    events.on(membership, "click", () => storageAction(() => change(group)));
+    events.on(form, "submit", (event) => {
+      event.preventDefault();
+      const name = input.value.trim();
+      if (!name || name === "북마크") {
+        status.textContent = "다른 컬렉션 이름을 입력하세요.";
+        input.focus();
+        return;
+      }
+      storageAction(() => {
+        group = name;
+        change(name, true);
+        input.value = "";
+      });
+    });
+    events.on(window2, "storage", (event) => {
+      if (event.key === null || event.key.startsWith(prefix)) storageAction(sync);
+    });
+    storageAction(sync);
+    return () => {
+      events.dispose();
+      if (dialog.open) dialog.close();
+      dialog.remove();
+    };
+  }
+
+  // client/feldspar-reader.mjs
+  function placeCover(body, document2) {
+    const children = [...body.children];
+    const media = ".article-image, .image-gallery";
+    const firstTextBlock = children.find((node) => !node.matches("br, " + media));
+    const lead = firstTextBlock?.matches("p") ? firstTextBlock : null;
+    const cover = body.dataset.cover || body.closest(".article")?.dataset.feldsparCover;
+    let photo = children.find(
+      (node) => node.matches(media) && node.querySelector("img") && !node.querySelector("video")
+    );
+    const placeholder = photo && document2.createComment("Article photo");
+    if (photo) photo.before(placeholder);
+    else if (cover && !body.querySelector("img:not(.map-place-map img), video")) {
+      photo = document2.createElement("figure");
+      photo.className = "article-image";
+      const image = document2.createElement("img");
+      image.src = cover;
+      image.alt = "";
+      photo.append(image);
+    }
+    lead?.classList.add("feldspar-lede");
+    if (photo) {
+      photo.classList.add("feldspar-hero");
+      if (lead) lead.after(photo);
+      else body.prepend(photo);
+    }
+    return () => {
+      lead?.classList.remove("feldspar-lede");
+      photo?.classList.remove("feldspar-hero");
+      if (placeholder) placeholder.replaceWith(photo);
+      else photo?.remove();
+    };
+  }
+  function mountFeldsparReader(scope, body, strip, { document: document2, window: window2 }) {
+    const events = listeners();
+    const siteBar = document2.querySelector(".site-header .header-inner");
+    const home = siteBar.querySelector(".brand").href;
+    const folder = scope.querySelector(".article-meta a");
+    const title = scope.querySelector("h1").textContent;
+    const publicTitle = scope.hasAttribute("data-protected-post") ? "보호된 글" : title;
+    const head = document2.createElement("div");
+    head.className = "feldspar-reader-head";
+    head.innerHTML = `<div class="feldspar-track" role="progressbar" aria-label="읽기 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+		<a class="feldspar-back" aria-label="글 목록으로" title="글 목록으로">${readerIcon("back")}</a>
+		<div class="feldspar-head-copy"><strong></strong><small></small></div>`;
+    head.querySelector("a").href = folder?.href || home;
+    head.querySelector("strong").textContent = title;
+    const estimate = scope.querySelector(".reading-estimate")?.textContent;
+    head.querySelector("small").textContent = [folder?.textContent, estimate].filter(Boolean).join(" · ");
+    siteBar.prepend(head);
+    const track = head.querySelector("[role=progressbar]");
+    const restoreCover = placeCover(body, document2);
+    const actions = document2.createElement("div");
+    actions.className = "feldspar-actions";
+    actions.setAttribute("role", "group");
+    actions.setAttribute("aria-label", "글 도구");
+    const button = (name, label) => {
+      const control = document2.createElement("button");
+      control.type = "button";
+      control.title = label;
+      control.setAttribute("aria-label", label);
+      control.innerHTML = readerIcon(name);
+      actions.append(control);
+      return control;
+    };
+    const bookmark = button("bookmark", "북마크");
+    bookmark.className = "feldspar-bookmark";
+    bookmark.setAttribute("aria-pressed", "false");
+    const share = button("share", "글 공유");
+    const video = body.querySelector("video");
+    if (video) {
+      const play = button("video", "본문 영상 보기");
+      events.on(play, "click", () => {
+        video.scrollIntoView({ block: "center" });
+        video.focus({ preventScroll: true });
+        if (video.currentSrc || video.getAttribute("src")) void video.play().catch(() => {
+        });
+      });
+    }
+    const collections = button("collection", "컬렉션에 추가");
+    collections.setAttribute("aria-haspopup", "dialog");
+    const status = document2.createElement("span");
+    status.className = "feldspar-status";
+    status.setAttribute("role", "status");
+    actions.append(status);
+    body.after(actions);
+    if (strip) actions.after(strip);
+    let timer, disposed = false;
+    const notify = (message) => {
+      if (disposed) return;
+      window2.clearTimeout(timer);
+      status.textContent = message;
+      timer = window2.setTimeout(() => {
+        status.textContent = "";
+      }, 3e3);
+    };
+    const closeLibrary = mountReaderCollections({
+      document: document2,
+      window: window2,
+      host: scope,
+      home,
+      title: publicTitle,
+      bookmark,
+      collections,
+      notify
+    });
+    const closeShare = mountReaderShare(share, window2, publicTitle, notify);
+    return {
+      actions,
+      progress(percent) {
+        track.style.setProperty("--feldspar-progress", percent + "%");
+        track.setAttribute("aria-valuenow", String(percent));
+      },
+      dispose() {
+        disposed = true;
+        window2.clearTimeout(timer);
+        events.dispose();
+        closeShare();
+        closeLibrary();
+        restoreCover();
+        if (strip) body.before(strip);
+        actions.remove();
+        head.remove();
+      }
+    };
+  }
+
   // client/page-list.mjs
   function mountPageList(bottom, { document: document2, window: window2, loadBook }) {
     const toggle = bottom.querySelector("[data-page-list-toggle]");
@@ -1753,6 +2785,39 @@
         list.replaceChildren();
         toggle.hidden = true;
         fallback.hidden = false;
+      }
+    };
+  }
+
+  // client/quadrat-reader.mjs
+  function mountQuadratReader(scope, { document: document2, window: window2 }) {
+    const toolbar = mountEssayToolbar(scope, document2, "quadrat");
+    const english = /^en\b/i.test(document2.documentElement.lang);
+    toolbar.back.append(english ? "Back" : "뒤로");
+    const title = scope.hasAttribute("data-protected-post") ? english ? "Protected article" : "보호된 글" : scope.querySelector("h1").textContent;
+    const button = (name, label) => {
+      const control = document2.createElement("button");
+      control.type = "button";
+      control.setAttribute("aria-label", label);
+      control.title = label;
+      control.innerHTML = readerIcon(name);
+      toolbar.tools.append(control);
+      return control;
+    };
+    const bookmark = button("bookmark", english ? "Save for later" : "북마크");
+    const share = button("share", english ? "Share" : "공유");
+    const status = document2.createElement("span");
+    status.setAttribute("role", "status");
+    toolbar.tools.append(status);
+    const stopBookmark = mountReaderBookmark(bookmark, status, window2, toolbar.home, title);
+    const stopShare = mountReaderShare(share, window2, title, (message) => {
+      status.textContent = message;
+    });
+    return {
+      dispose() {
+        stopBookmark();
+        stopShare();
+        toolbar.dispose();
       }
     };
   }
@@ -1872,6 +2937,463 @@
     };
   }
 
+  // client/sirocco-reader.mjs
+  function mountSiroccoReader(scope, body, { document: document2, window: window2 }) {
+    const toolbar = mountEssayToolbar(scope, document2, "sirocco");
+    const { tools, home } = toolbar;
+    const protectedPost = scope.hasAttribute("data-protected-post");
+    const title = protectedPost ? "보호된 글" : scope.querySelector("h1").textContent;
+    const shelf = document2.createElement("div");
+    shelf.className = "sirocco-shelf-actions";
+    shelf.setAttribute("role", "group");
+    shelf.setAttribute("aria-label", "읽기 목록");
+    body.after(shelf);
+    const button = (host, name, label) => {
+      const element = document2.createElement("button");
+      element.type = "button";
+      element.title = label;
+      element.setAttribute("aria-label", label);
+      element.innerHTML = readerIcon(name);
+      host.append(element);
+      return element;
+    };
+    const listen = button(tools, "listen", "본문 듣기");
+    const share = button(tools, "share", "글 공유");
+    const bookmark = button(tools, "bookmark", "북마크");
+    bookmark.setAttribute("aria-pressed", "false");
+    const removeBookmark = button(shelf, "remove", "북마크에서 제거");
+    removeBookmark.hidden = true;
+    const collections = button(shelf, "archive", "컬렉션 열기");
+    collections.setAttribute("aria-haspopup", "dialog");
+    const status = document2.createElement("span");
+    status.setAttribute("role", "status");
+    shelf.append(status);
+    let timer;
+    const notify = (message) => {
+      window2.clearTimeout(timer);
+      status.textContent = message;
+      timer = window2.setTimeout(() => {
+        status.textContent = "";
+      }, 3e3);
+    };
+    const closeLibrary = mountReaderCollections({
+      document: document2,
+      window: window2,
+      host: scope,
+      home,
+      title,
+      bookmark,
+      collections,
+      removeBookmark,
+      notify
+    });
+    const closeShare = mountReaderShare(share, window2, title, notify);
+    const closeSpeech = mountArticleSpeech(listen, body, { document: document2, window: window2 }, protectedPost, notify);
+    return {
+      dispose() {
+        closeSpeech();
+        closeShare();
+        closeLibrary();
+        window2.clearTimeout(timer);
+        shelf.remove();
+        toolbar.dispose();
+      }
+    };
+  }
+
+  // client/portolan-reader.mjs
+  var copy = {
+    en: {
+      back: "Back",
+      save: "Bookmark",
+      share: "Share story",
+      heading: "Hear this story",
+      start: "Listen",
+      resume: "Resume listening",
+      pause: "Pause",
+      again: "Listen again",
+      close: "Close player",
+      publisher: "Published by",
+      remaining: (n) => `About ${n} min left`,
+      voice: "No on-device voice for this language.",
+      speech: "Narration is unavailable."
+    },
+    ko: {
+      back: "목록",
+      save: "북마크",
+      share: "글 공유",
+      heading: "이 글 듣기",
+      start: "듣기",
+      resume: "이어서 듣기",
+      pause: "일시정지",
+      again: "다시 듣기",
+      close: "플레이어 닫기",
+      publisher: "발행",
+      remaining: (n) => `약 ${n}분 남음`,
+      voice: "이 언어의 기기 음성이 없습니다.",
+      speech: "본문을 읽을 수 없습니다."
+    }
+  };
+  function resumeKey(pathname, text) {
+    let hash = 0;
+    for (let i = 0; i < text.length; i++) hash = Math.imul(hash, 31) + text.charCodeAt(i) | 0;
+    return { key: "layall:narration:" + postDirectory(pathname), version: hash };
+  }
+  function mountAudio(scope, body, { document: document2, window: window2 }, labels, title, section, publisher, isPrivate) {
+    if (!window2.speechSynthesis || !window2.SpeechSynthesisUtterance) return () => {
+    };
+    const text = narrationText(body);
+    if (!text) return () => {
+    };
+    const saved = !isPrivate && resumeKey(window2.location.pathname, text);
+    let offset = 0;
+    if (saved) {
+      try {
+        const stored = JSON.parse(window2.localStorage.getItem(saved.key));
+        if (stored?.version === saved.version && Number.isInteger(stored.offset)) offset = stored.offset;
+      } catch {
+      }
+    }
+    const events = listeners();
+    const card = document2.createElement("section");
+    card.className = "portolan-audio";
+    card.setAttribute("aria-label", labels.heading);
+    card.innerHTML = `<div class="portolan-card"><h2>${readerIcon("headphones")}${labels.heading}</h2>
+		<p class="portolan-story-title"></p><button type="button" class="portolan-listen">
+		<span class="portolan-disc" aria-hidden="true"></span><span data-label></span></button>
+		<span class="portolan-time"></span><p class="portolan-notice" role="status"></p></div>`;
+    card.querySelector(".portolan-story-title").textContent = title;
+    if (publisher) {
+      const credit = document2.createElement("p");
+      credit.className = "portolan-presented";
+      credit.textContent = labels.publisher + " " + publisher;
+      card.append(credit);
+    }
+    body.before(card);
+    const mini = document2.createElement("div");
+    mini.className = "portolan-mini";
+    mini.setAttribute("role", "group");
+    mini.setAttribute("aria-label", labels.heading);
+    mini.innerHTML = `<div class="portolan-track" aria-hidden="true"><i></i></div>
+		<div class="portolan-mini-row"><button type="button" class="portolan-close" aria-label="${labels.close}">${readerIcon("close")}</button>
+		<div class="portolan-title"><small></small><strong></strong></div><button type="button" class="portolan-play"></button></div>`;
+    const kicker = mini.querySelector("small");
+    kicker.textContent = section;
+    mini.querySelector("strong").textContent = title;
+    body.after(mini);
+    const mainButton = card.querySelector("button");
+    const miniButton = mini.querySelector(".portolan-play");
+    const disc = card.querySelector(".portolan-disc");
+    const action = card.querySelector("[data-label]");
+    const remaining = card.querySelector(".portolan-time");
+    const notice = card.querySelector("[role=status]");
+    const track = mini.querySelector(".portolan-track i");
+    const cjk = /[\p{Script=Han}\p{Script=Hangul}\p{Script=Hiragana}\p{Script=Katakana}]/gu;
+    const characters = text.match(cjk)?.length ?? 0;
+    const words = text.replace(cjk, " ").match(/[\p{L}\p{N}]+/gu)?.length ?? 0;
+    const minutes = Math.max(1, characters / 300 + words / 155);
+    let lastLabel, lastSave = 0, persisted = offset;
+    const narration = createNarration({
+      window: window2,
+      text,
+      language: document2.documentElement.lang,
+      deviceOnly: isPrivate,
+      position: offset,
+      onChange({ position, playing, complete }) {
+        const progress = position / text.length;
+        track.style.width = progress * 100 + "%";
+        remaining.textContent = complete ? "" : labels.remaining(Math.ceil(minutes * (1 - progress)));
+        const label = playing ? labels.pause : complete ? labels.again : position ? labels.resume : labels.start;
+        if (label !== lastLabel) {
+          const icon = readerIcon(playing ? "pause" : "listen");
+          disc.innerHTML = miniButton.innerHTML = icon;
+          action.textContent = label;
+          miniButton.setAttribute("aria-label", label);
+          lastLabel = label;
+        }
+        const checkpoint = complete ? 0 : position;
+        if (saved && checkpoint !== persisted && (!playing || Date.now() - lastSave >= 1e4)) {
+          try {
+            if (checkpoint) window2.localStorage.setItem(saved.key, JSON.stringify({ version: saved.version, offset: checkpoint }));
+            else window2.localStorage.removeItem(saved.key);
+            persisted = checkpoint;
+          } catch {
+          }
+          lastSave = Date.now();
+        }
+      },
+      onError(reason) {
+        notice.textContent = labels[reason];
+        kicker.textContent = labels[reason];
+      }
+    });
+    const show = (open) => {
+      mini.hidden = !open;
+      scope.toggleAttribute("data-portolan-player", open);
+    };
+    show(true);
+    const toggle = () => {
+      notice.textContent = "";
+      kicker.textContent = section;
+      show(true);
+      narration.toggle();
+    };
+    events.on(mainButton, "click", toggle);
+    events.on(miniButton, "click", toggle);
+    events.on(mini.querySelector(".portolan-close"), "click", () => {
+      narration.stop();
+      show(false);
+      mainButton.focus({ preventScroll: true });
+    });
+    return () => {
+      events.dispose();
+      narration.dispose();
+      show(false);
+      mini.remove();
+      card.remove();
+    };
+  }
+  function mountPortolanReader(scope, body, platform) {
+    const { document: document2, window: window2 } = platform;
+    const labels = /^en\b/i.test(document2.documentElement.lang) ? copy.en : copy.ko;
+    const header = document2.querySelector(".site-header .header-inner");
+    const brand = header.querySelector(".brand");
+    const folder = scope.querySelector(".article-meta a");
+    const title = scope.querySelector("h1").textContent;
+    const isPrivate = scope.hasAttribute("data-protected-post");
+    const publicTitle = isPrivate ? "보호된 글" : title;
+    const back = document2.createElement("a");
+    back.className = "portolan-back";
+    back.href = folder?.href || brand.href;
+    back.innerHTML = readerIcon("arrowBack") + labels.back;
+    header.prepend(back);
+    const tools = document2.createElement("div");
+    tools.className = "portolan-tools";
+    tools.innerHTML = `<button type="button" aria-label="${labels.save}">${readerIcon("bookmark")}</button>
+		<button type="button" aria-label="${labels.share}">${readerIcon("share")}</button><span role="status"></span>`;
+    header.querySelector("[data-nav-toggle]").before(tools);
+    const [bookmark, share] = tools.querySelectorAll("button");
+    const status = tools.querySelector("[role=status]");
+    const closeBookmark = mountReaderBookmark(bookmark, status, window2, brand.href, publicTitle);
+    const closeShare = mountReaderShare(share, window2, publicTitle, (message) => {
+      status.textContent = message;
+    });
+    const closeAudio = mountAudio(scope, body, platform, labels, title, folder?.textContent || "", brand.textContent.trim(), isPrivate);
+    return {
+      dispose() {
+        closeAudio();
+        closeShare();
+        closeBookmark();
+        tools.remove();
+        back.remove();
+      }
+    };
+  }
+
+  // client/woad-media.mjs
+  var clock = (seconds) => Math.floor(seconds / 60) + ":" + String(Math.floor(seconds % 60)).padStart(2, "0");
+  function mountWoadMedia(hero, body, { document: document2, window: window2 }, labels) {
+    if (!hero) return () => {
+    };
+    const videoFigure = body.querySelector("figure.article-video");
+    const imageFigure = body.querySelector("img:not(.map-place-map img)")?.closest("figure.article-image");
+    const figure = videoFigure || imageFigure?.parentElement === body && imageFigure;
+    if (!figure) return () => {
+    };
+    const video = videoFigure?.querySelector("video");
+    const marker = document2.createComment("Article footage");
+    figure.before(marker);
+    const move = (to, before = null) => {
+      if (to.moveBefore) to.moveBefore(figure, before);
+      else {
+        const playing = video && !video.paused && !video.ended;
+        to.insertBefore(figure, before);
+        if (playing) void video.play().catch(() => {
+        });
+      }
+    };
+    const restoreFigure = () => {
+      if (marker.parentNode) move(marker.parentNode, marker);
+      marker.remove();
+    };
+    move(hero);
+    if (!video) return restoreFigure;
+    const events = listeners();
+    const autoplay = video.autoplay;
+    const nativeControls = video.controls;
+    const motion = window2.matchMedia("(prefers-reduced-motion: reduce)");
+    const honorMotion = () => {
+      video.autoplay = autoplay && !motion.matches;
+      if (motion.matches) video.pause();
+    };
+    honorMotion();
+    video.controls = false;
+    const controls = document2.createElement("div");
+    controls.className = "woad-video-controls";
+    controls.innerHTML = `<button type="button" class="woad-play"></button>
+		<div class="woad-transport"><input type="range" aria-label="${labels.seek}" value="0" min="0" max="1" step="0.1">
+		<button type="button" class="woad-mute"></button></div>`;
+    hero.append(controls);
+    const play = controls.querySelector(".woad-play");
+    const mute = controls.querySelector(".woad-mute");
+    const range = controls.querySelector("input");
+    const syncTime = () => {
+      const available = Number.isFinite(video.duration) && video.duration > 0;
+      range.disabled = !available;
+      if (!available) return;
+      range.max = video.duration;
+      range.value = video.currentTime;
+      range.setAttribute("aria-valuetext", clock(video.currentTime) + " / " + clock(video.duration));
+    };
+    const sync = () => {
+      const paused = video.paused || video.ended;
+      hero.toggleAttribute("data-playing", !paused);
+      hero.toggleAttribute("data-has-frame", video.readyState >= 2 && !video.error);
+      play.disabled = !(video.currentSrc || video.getAttribute("src")) || !!video.error;
+      play.innerHTML = readerIcon(paused ? "listen" : "pause");
+      play.setAttribute("aria-label", paused ? labels.play : labels.pause);
+      mute.innerHTML = readerIcon(video.muted ? "muted" : "sound");
+      mute.setAttribute("aria-label", video.muted ? labels.unmute : labels.mute);
+      mute.disabled = play.disabled;
+      syncTime();
+    };
+    events.on(play, "click", () => {
+      if (video.paused || video.ended) {
+        void video.play().catch((error) => {
+          const status = figure.querySelector("[data-video-status]");
+          if (status && controls.isConnected && error.name !== "AbortError") status.textContent = labels.playError;
+          sync();
+        });
+      } else video.pause();
+    });
+    events.on(mute, "click", () => {
+      video.muted = !video.muted;
+    });
+    events.on(range, "input", () => {
+      if (!range.disabled) video.currentTime = range.valueAsNumber;
+    });
+    for (const type of ["loadstart", "loadedmetadata", "loadeddata", "durationchange", "play", "pause", "volumechange", "ended", "emptied", "error"])
+      events.on(video, type, sync);
+    events.on(video, "timeupdate", syncTime);
+    events.on(motion, "change", honorMotion);
+    sync();
+    return () => {
+      events.dispose();
+      controls.remove();
+      hero.removeAttribute("data-playing");
+      hero.removeAttribute("data-has-frame");
+      video.controls = nativeControls;
+      restoreFigure();
+      video.autoplay = autoplay;
+    };
+  }
+
+  // client/woad-reader.mjs
+  var copy2 = {
+    en: {
+      tools: "Article actions",
+      comments: "View comments",
+      size: "Text size",
+      copy: "Copy link",
+      share: "Share article",
+      protected: "Protected article",
+      play: "Play",
+      pause: "Pause",
+      playError: "Unable to play the video.",
+      seek: "Video position",
+      unmute: "Unmute",
+      mute: "Mute"
+    },
+    ko: {
+      tools: "글 도구",
+      comments: "댓글 보기",
+      size: "글자 크기",
+      copy: "주소 복사",
+      share: "글 공유",
+      protected: "보호된 글",
+      play: "재생",
+      pause: "일시정지",
+      playError: "영상을 재생할 수 없습니다.",
+      seek: "영상 재생 위치",
+      unmute: "소리 켜기",
+      mute: "음소거"
+    }
+  };
+  function mountTextSize(select, scope, window2, home, events) {
+    const key = "layall:woad-text-size:" + home;
+    const saved = scope.style.getPropertyValue("--font-scale");
+    const apply = (value) => {
+      select.value = value;
+      if (select.selectedIndex === -1) select.value = "1";
+      if (select.value !== "1") scope.style.setProperty("--font-scale", select.value);
+      else if (saved) scope.style.setProperty("--font-scale", saved);
+      else scope.style.removeProperty("--font-scale");
+    };
+    try {
+      apply(window2.localStorage.getItem(key) || "1");
+    } catch {
+      apply("1");
+    }
+    events.on(select, "change", () => {
+      apply(select.value);
+      try {
+        window2.localStorage.setItem(key, select.value);
+      } catch {
+      }
+    });
+    events.on(window2, "storage", (event) => {
+      if (event.key === null || event.key === key) apply(event.newValue || "1");
+    });
+    return () => {
+      if (saved) scope.style.setProperty("--font-scale", saved);
+      else scope.style.removeProperty("--font-scale");
+    };
+  }
+  function mountWoadReader(scope, body, platform) {
+    const { document: document2, window: window2 } = platform;
+    const labels = /^en\b/i.test(document2.documentElement.lang) ? copy2.en : copy2.ko;
+    const cleanMedia = mountWoadMedia(scope.querySelector(".woad-hero"), body, platform, labels);
+    const events = listeners();
+    const actions = document2.createElement("div");
+    actions.className = "woad-actions";
+    actions.setAttribute("role", "group");
+    actions.setAttribute("aria-label", labels.tools);
+    actions.innerHTML = `<button type="button" class="woad-comments">${readerIcon("comment")}<span>${labels.comments}</span></button>
+		<label class="woad-size"><span aria-hidden="true"><small>A</small>A</span>
+		<select aria-label="${labels.size}"><option value="1">100%</option><option value="1.15">115%</option>
+		<option value="1.3">130%</option><option value="1.5">150%</option></select></label>
+		<button type="button" data-copy aria-label="${labels.copy}">${readerIcon("link")}</button>
+		<button type="button" data-share aria-label="${labels.share}">${readerIcon("share")}</button><span role="status"></span>`;
+    body.after(actions);
+    const comments = actions.querySelector(".woad-comments");
+    const discussion = articleDiscussion(scope);
+    if (discussion) events.on(comments, "click", () => focusArticleDiscussion(discussion));
+    else comments.hidden = true;
+    const home = document2.querySelector(".site-header .brand").href;
+    const restoreSize = mountTextSize(actions.querySelector("select"), scope, window2, home, events);
+    const status = actions.querySelector("[role=status]");
+    let timer;
+    const notify = (message) => {
+      window2.clearTimeout(timer);
+      status.textContent = message;
+      timer = window2.setTimeout(() => {
+        status.textContent = "";
+      }, 3e3);
+    };
+    const title = scope.hasAttribute("data-protected-post") ? labels.protected : scope.querySelector("h1").textContent;
+    const cleanShare = mountReaderShare(actions.querySelector("[data-share]"), window2, title, notify, actions.querySelector("[data-copy]"));
+    return {
+      dispose() {
+        window2.clearTimeout(timer);
+        cleanShare();
+        cleanMedia();
+        restoreSize();
+        events.dispose();
+        actions.remove();
+      }
+    };
+  }
+
   // client/note-navigation.mjs
   function readingHeading(headings, offset) {
     let current = headings[0];
@@ -1887,6 +3409,8 @@
     }, dispose() {
     } };
     const strip = scope.querySelector("[data-note-toc-strip]");
+    const summary = scope.querySelector("[data-reading-summary]");
+    const pill = strip || summary;
     const toggle = strip?.querySelector("[data-note-toc-toggle]");
     const dropdown = strip?.querySelector("[data-note-toc-dropdown]");
     const marker = strip?.querySelector("[data-note-toc-marker]");
@@ -1898,6 +3422,22 @@
     const events = listeners();
     const anchor = strip || body;
     const readingBar = mountReadingBar(anchor, toggle, { document: document2, window: window2 });
+    let mountedTheme, themeReader;
+    let bottomReader = false;
+    const setBottomReader = (enabled) => {
+      if (bottomReader === enabled) return;
+      bottomReader = enabled;
+      readingBar.reset();
+      if (!pill) return;
+      pill.classList.toggle("reading-pill", enabled);
+      if (enabled) body.after(pill);
+      else {
+        body.before(pill);
+        pill.style.removeProperty("--reading-progress");
+        toggle?.removeAttribute("aria-description");
+      }
+      if (summary) summary.hidden = !enabled;
+    };
     let suspended = false;
     let scrolled = false;
     let frame = 0, disposed = false, hashTarget;
@@ -1927,15 +3467,44 @@
       frame = window2.requestAnimationFrame(() => {
         frame = 0;
         if (disposed || suspended) return;
-        const offset = readingBar.refresh(scrolled);
+        const theme = root.dataset.theme;
+        if (theme !== mountedTheme) {
+          themeReader?.dispose();
+          themeReader = null;
+          mountedTheme = theme;
+          setBottomReader(theme === "static-site-search");
+          const platform = { document: document2, window: window2 };
+          if (theme === "feldspar") themeReader = mountFeldsparReader(scope, body, strip, platform);
+          else if (theme === "quadrat") themeReader = mountQuadratReader(scope, platform);
+          else if (theme === "woad-markets") themeReader = mountWoadReader(scope, body, platform);
+          else if (theme === "comfrey") themeReader = mountComfreyReader(scope, body, platform);
+          else if (theme === "sirocco") themeReader = mountSiroccoReader(scope, body, platform);
+          else if (theme === "portolan-quarterly") themeReader = mountPortolanReader(scope, body, platform);
+          else if (theme === "brumal") themeReader = { dispose: mountBrumalBookmark(scope, platform) };
+          if (themeReader && theme !== "brumal") readingBar.reset();
+        }
+        const feldspar = theme === "feldspar" && themeReader;
+        const scroller = document2.scrollingElement || root;
+        const offset = bottomReader || themeReader && theme !== "brumal" ? (header?.getBoundingClientRect().height || 0) + 16 : readingBar.refresh(scrolled);
         scrolled = false;
         scope.style.setProperty("--note-heading-offset", `${offset}px`);
-        const scroller = document2.scrollingElement || root;
         const maxScroll = scroller.scrollHeight - scroller.clientHeight;
         const atBottom = maxScroll > 0 && scroller.scrollTop > 0 && maxScroll - scroller.scrollTop <= 2;
         select(
           hashTarget || (atBottom ? headings.at(-1) : readingHeading(headings, offset + 1))
         );
+        const progressBar = feldspar?.actions || bottomReader && pill;
+        if (progressBar) {
+          const unread = body.getBoundingClientRect().bottom - progressBar.getBoundingClientRect().top;
+          const scroll = Math.max(0, scroller.scrollTop);
+          const percent = unread <= 0 || atBottom ? 100 : Math.round(100 * scroll / (scroll + unread));
+          if (feldspar) feldspar.progress(percent);
+          else {
+            pill.style.setProperty("--reading-progress", percent + "%");
+            if (summary) summary.setAttribute("aria-valuenow", String(percent));
+            else toggle?.setAttribute("aria-description", label.textContent + " · " + percent + "%");
+          }
+        }
         hashTarget = void 0;
       });
     };
@@ -2024,6 +3593,8 @@
         appearance?.disconnect();
         if (frame) window2.cancelAnimationFrame(frame);
         close();
+        themeReader?.dispose();
+        setBottomReader(false);
         readingBar.dispose();
         scope.style.removeProperty("--note-heading-offset");
       }
@@ -2032,6 +3603,7 @@
   function mountNoteNavigation({ config: config2, loadBooks }, { document: document2, window: window2, location: location2 } = globalThis) {
     const article = document2.querySelector('[data-theme-piece="article"]');
     const toc = article && !article.querySelector("[data-protected-post]") ? mountNoteToc(article, { document: document2, window: window2 }) : null;
+    const related = mountBrumalRelated(article, config2, { document: document2, window: window2 });
     const bottom = article?.querySelector(".article-bottom-nav");
     let disposed = false, pending, loaded;
     const loadBook = () => {
@@ -2074,6 +3646,7 @@
     };
     const list = bottom && mountPageList(bottom, { document: document2, window: window2, loadBook });
     const refresh = () => {
+      related?.refresh();
       toc?.refresh();
       if (!disposed && bottom) void loadBook().catch(() => {
       });
@@ -2083,6 +3656,7 @@
       refresh,
       dispose() {
         disposed = true;
+        related?.dispose();
         toc?.dispose();
         list?.dispose();
       }
@@ -2668,7 +4242,7 @@
             };
             video.src = entry.url;
             if (status) status.textContent = "";
-            void video.play()?.catch(() => {
+            if (video.autoplay) void video.play()?.catch(() => {
             });
           } catch {
             if (current === generation && !disposed && status)

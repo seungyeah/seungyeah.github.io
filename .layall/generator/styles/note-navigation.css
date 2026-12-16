@@ -57,6 +57,11 @@ html[data-theme='docs'] .article {
 	--reader-radius: 7px;
 	--reader-control-radius: 7px;
 }
+html[data-theme='norda'] .article {
+	--reader-surface: var(--paper);
+	--reader-radius: var(--radius);
+	--reader-control-radius: var(--radius);
+}
 .site-header {
 	transform: translateY(var(--reading-header-shift, 0px));
 }

@@ -1,11 +1,14 @@
 import { indexPublications } from '../core/publications.mjs';
 import { createArticleRenderer } from './article.mjs';
+import { articleByline } from './article-byline.mjs';
+import { emitBrumalRelated } from './brumal.mjs';
 import { createDiscussions } from './discussions.mjs';
 import { projectHomeData } from './home-data.mjs';
 import { createHomeRenderer } from './home.mjs';
 import { createMarkdown } from './markdown.mjs';
 import { createShell } from './shell.mjs';
-import { esc, excerpt, safeExternal, tagSegment } from './text.mjs';
+import { esc, excerpt, readingTimeLabel, safeExternal, tagSegment } from './text.mjs';
+import { marketQuote } from './woad-markets.mjs';
 import { palettes, themeNames, themeOrder } from './theme-data.mjs';
 
 export function createPages({
@@ -72,23 +75,35 @@ export function createPages({
 	});
 	const folderName = (id) => String(folders.get(String(id))?.name ?? id ?? 'Unfiled');
 	const publicationDay = (post) => post.publicationDates?.publishedAt.slice(0, 10) ?? null;
-	const articleTime = (value) => {
-		const [year, month, day] = value.slice(0, 10).split('-').map(Number);
-		return `<time datetime="${esc(value)}">${year}년 ${month}월 ${day}일</time>`;
-	};
-	const articleMetadata = (post) => {
+	const publicationDate = new Intl.DateTimeFormat(/^en\b/i.test(site.locale) ? 'en' : 'ko', {
+		dateStyle: 'long', timeZone: 'UTC',
+	});
+	const articleTime = (value) =>
+		`<time datetime="${esc(value)}">${esc(publicationDate.format(new Date(value.slice(0, 10))))}</time>`;
+	const newsTimestamp = new Intl.DateTimeFormat(/^en\b/i.test(site.locale) ? 'en' : 'ko', {
+		year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit',
+		timeZone: 'UTC', timeZoneName: 'short',
+	});
+	const articleMetadata = (post, html) => {
 		const dates = post.publicationDates;
+		const estimate = post.protectedEnvelope ? '' : readingTimeLabel(html, site.locale);
 		let dateLine = '';
 		if (dates) {
 			const laterUpdate = Date.parse(dates.updatedAt) > Date.parse(dates.publishedAt);
 			const initialUpdate = laterUpdate ? '' : ' class="article-initial-update"';
-			dateLine = `<span title="블로그 최초 게시일">${articleTime(dates.publishedAt)}</span><span${initialUpdate}> (${articleTime(dates.updatedAt)} 수정)</span>`;
+			dateLine = `<span class="article-published" title="블로그 최초 게시일">${articleTime(dates.publishedAt)}</span><span${initialUpdate}> (${articleTime(dates.updatedAt)} 수정)</span><time class="woad-timestamp" datetime="${esc(dates.publishedAt)}">${esc(newsTimestamp.format(new Date(dates.publishedAt)))}</time>`;
 		}
 		const { bookId, folderName: folderLabel } = postInfo.get(post.postId);
+		const access = post.protectedEnvelope
+			? `<span class="comfrey-access">${/^en\b/i.test(site.locale) ? 'Password-protected' : '비밀번호 보호'}</span>`
+			: '';
 		return {
-			folder: `<div class="post-meta article-meta"><a href="${esc(href(`/#${bookId}`))}" data-blog-book="${esc(bookId)}">${esc(folderLabel)}</a></div>`,
-			dates: `<div class="post-meta article-date">${dateLine}</div>`,
+			folder: `<div class="post-meta article-meta">${access}<a href="${esc(href(`/#${bookId}`))}" data-blog-book="${esc(bookId)}">${esc(folderLabel)}</a></div>`,
+			dates: `<div class="post-meta article-date">${estimate ? `<span class="reading-estimate">${esc(estimate)}</span>` : ''}${dateLine}</div>`,
+			cover: post.protectedEnvelope ? null : imageByPost.get(post.postId),
+			bookCover: post.protectedEnvelope ? null : bookImageByPost.get(post.postId),
 			listUrl: href(`/#${bookId}`),
+			bookId,
 			listLabel: folderLabel,
 		};
 	};
@@ -96,7 +111,8 @@ export function createPages({
 		(Array.isArray(post.tags) ? post.tags : [])
 			.map((rawTag) => {
 				const tag = String(rawTag);
-				return `<a class="tag" href="${href(`/tags/${tagSegment(tag)}/`)}">#${esc(tag)}</a>`;
+				const url = href(`/tags/${tagSegment(tag)}/`);
+				return marketQuote(tag, url) || `<a class="tag" href="${esc(url)}">#${esc(tag)}</a>`;
 			})
 			.join(' ');
 	const picture = (post, className = 'post-cover') => {
@@ -153,13 +169,13 @@ export function createPages({
 
 	const topLinks = () =>
 		`<a href="${href('/')}">Home</a><a href="${href('/#posts')}">Posts</a><a href="${href('/search/')}">Search</a>`;
-	const profileImageMarkup = () => {
+	const profileImageMarkup = (loading = 'eager') => {
 		if (!profileAsset) return '';
 		const focus = (value) =>
 			typeof value === 'number' && Number.isFinite(value)
 				? Math.min(100, Math.max(0, value))
 				: 50;
-		return `<img class="profile-photo" src="${esc(href('/' + profileAsset))}" alt="${esc(author || siteTitle)}" style="object-position:${focus(site.profileImage.focalX)}% ${focus(site.profileImage.focalY)}%">`;
+		return `<img class="profile-photo" loading="${loading}" src="${esc(href('/' + profileAsset))}" alt="${esc(author || siteTitle)}" style="object-position:${focus(site.profileImage.focalX)}% ${focus(site.profileImage.focalY)}%">`;
 	};
 	const docsNavigation = (activePost) => {
 		const folderId = String(activePost?.folderId ?? '');
@@ -210,6 +226,7 @@ export function createPages({
 		publicationDay,
 	});
 	const { bookImageByPost, postTags } = homeData;
+	emitBrumalRelated(books, bookImageByPost, postUrl, write);
 	const compactRow = (post, bookThumbnails = false) => {
 		const text = `<strong class="linked-post-title">${linkedPostTitle(post)}</strong><span class="post-meta">${esc(formatDate(post.publicationDates?.publishedAt))}</span>`;
 		const image = bookThumbnails ? bookImageByPost.get(post.postId) : null;
@@ -227,6 +244,7 @@ export function createPages({
 		`<article class="showcase-card">${picture(post)}<div class="showcase-card-content"><span class="post-meta">${esc(formatDate(post.publicationDates?.publishedAt))}</span><h3 class="linked-post-title">${linkedPostTitle(post)}</h3>${excerpt(post.body) ? `<p>${esc(excerpt(post.body, 120))}</p>` : ''}</div></article>`;
 
 	const { renderHome, docsHome } = createHomeRenderer({
+		locale: site.locale,
 		homeData,
 		posts,
 		publicationDay,
@@ -254,6 +272,9 @@ export function createPages({
 
 	const { toc, articleContent, articleLayout } = createArticleRenderer({
 		articleMetadata,
+		siteTitle,
+		locale: site.locale,
+		byline: articleByline(author, authorBio, profileImageMarkup('lazy'), site.locale, site.feedEnabled !== false && href('/feed.xml')),
 		tagsFor,
 		discussionsEnabled,
 		protectedDiscussionConfig,

@@ -1,0 +1,191 @@
+html[data-theme='sirocco'] {
+	/* @tokens:sirocco */
+	--sirocco-width: 45.25rem;
+	--sirocco-gutter: clamp(1rem, 5.12vw, 1.375rem);
+	--sirocco-serif: ui-serif, 'Iowan Old Style', Georgia, 'AppleMyungjo', Batang, serif;
+}
+html[data-theme='sirocco'][data-color-mode='dark'] {
+	/* @tokens:siroccoDark */
+}
+@media (prefers-color-scheme: dark) {
+	html[data-theme='sirocco'][data-color-mode='system'] {
+		/* @tokens:siroccoDark */
+	}
+}
+
+html[data-theme='sirocco'] [data-post-page] .site-header {
+	border: 0;
+	background: var(--paper);
+	backdrop-filter: none;
+}
+.header-inner:has(> .sirocco-back) {
+	width: min(100%, var(--sirocco-width));
+	min-height: 0;
+	padding: max(0.75rem, env(safe-area-inset-top)) calc(var(--sirocco-gutter) - 0.25rem) 0.5rem;
+}
+.header-inner:has(> .sirocco-back) > .brand { display: none; }
+.header-actions:has(> .sirocco-tools) {
+	gap: 0.5rem;
+	padding-inline: 0.375rem;
+	border-radius: 2rem;
+	background: var(--surface);
+	box-shadow: var(--shadow);
+}
+.sirocco-back, .sirocco-tools button, .sirocco-tools + .nav-toggle, .sirocco-shelf-actions button {
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: var(--ink);
+	cursor: pointer;
+}
+.sirocco-back, .sirocco-shelf-actions button {
+	background: var(--surface);
+	box-shadow: var(--shadow);
+}
+.sirocco-tools {
+	display: flex;
+	gap: 0.5rem;
+}
+.sirocco-tools + .nav-toggle {
+	display: flex;
+	justify-content: center;
+	font-size: 0;
+}
+.sirocco-back svg, .sirocco-tools svg, .sirocco-tools + .nav-toggle svg, .sirocco-shelf-actions svg {
+	display: block;
+	width: 21px;
+	height: 21px;
+}
+.sirocco-tools button:first-child { color: var(--accent); }
+.sirocco-tools button:last-child[aria-pressed='true'] svg { fill: currentColor; }
+:is(.sirocco-back, .sirocco-tools button, .sirocco-tools + .nav-toggle, .sirocco-shelf-actions button):focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+}
+
+.theme-article-sirocco.article-shell {
+	width: min(100%, var(--sirocco-width));
+	max-width: none;
+	padding: 1.375rem var(--sirocco-gutter) 0;
+}
+.theme-article-sirocco :is(.article-header, .note-protected-header) {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	column-gap: 0.4em;
+	row-gap: 0.25rem;
+	padding-bottom: 1.375rem;
+	margin-bottom: 1.375rem;
+	border-bottom: 1px solid var(--line);
+}
+.theme-article-sirocco .article-meta { display: block; flex: 0 0 100%; }
+.theme-article-sirocco .article-meta > a {
+	margin: 0;
+	max-width: none;
+	text-align: start;
+	color: var(--muted);
+	text-decoration: none;
+	font: 700 calc(0.78125rem * var(--font-scale))/1.2 var(--font-ui);
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+.theme-article-sirocco :is(.article-header, .note-protected-header) h1 {
+	flex: 0 0 100%;
+	min-width: 0;
+	margin: 0.375rem 0 0.75rem;
+	font: 800 calc(clamp(1.9375rem, 4vw, 2.75rem) * var(--font-scale))/1.08 var(--font-ui);
+	letter-spacing: -0.03em;
+	text-wrap: balance;
+	overflow-wrap: anywhere;
+}
+.theme-article-sirocco :is(.article-byline, .article-date) {
+	display: inline-flex;
+	align-items: center;
+	flex-wrap: wrap;
+	color: var(--muted);
+	font: 400 calc(0.96875rem * var(--font-scale))/1.3 var(--font-ui);
+	letter-spacing: -0.008em;
+	overflow-wrap: anywhere;
+}
+.theme-article-sirocco .article-byline { gap: 0.6875rem; }
+.theme-article-sirocco .article-byline strong { color: inherit; font-weight: 400; }
+.theme-article-sirocco .article-byline :is(small, .byline-pen, .byline-bio) { display: none; }
+.theme-article-sirocco .byline-avatar {
+	flex: 0 0 26px;
+	height: 26px;
+	overflow: hidden;
+	border-radius: 7px;
+	color: var(--ink);
+}
+.theme-article-sirocco .article-date { gap: 0.25em; }
+.theme-article-sirocco .article-date:empty { display: none; }
+.theme-article-sirocco .reading-estimate { display: inline; order: 1; }
+.theme-article-sirocco .article-byline + .article-date:not(:empty)::before,
+.theme-article-sirocco .article-date:has(time) .reading-estimate::before {
+	content: '·';
+	margin-inline-end: 0.25em;
+}
+.theme-article-sirocco .article-header > .tag:first-of-type { margin-inline-start: auto; }
+
+.theme-article-sirocco .editorial-photo [data-stock='sirocco'] { display: block; }
+.theme-article-sirocco .editorial-photo { display: block; margin-bottom: 1.375rem; }
+.theme-article-sirocco .editorial-photo figure { margin: 0; }
+.theme-article-sirocco .editorial-photo img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 386 / 412;
+	height: auto;
+	object-fit: cover;
+	border-radius: 0;
+	background: var(--surface-2);
+}
+.theme-article-sirocco .editorial-photo figcaption {
+	max-width: 34em;
+	margin: 1rem 0 0;
+	color: var(--muted);
+	font: italic calc(1.15625rem * var(--font-scale))/1.36 var(--sirocco-serif);
+	overflow-wrap: anywhere;
+}
+.theme-article-sirocco .editorial-photo figcaption a { color: inherit; text-underline-offset: 0.18em; }
+.theme-article-sirocco .article-body {
+	max-width: 34em;
+	color: var(--sirocco-body);
+	font: calc(1.25rem * var(--font-scale))/1.5 var(--sirocco-serif);
+	letter-spacing: 0.002em;
+}
+.theme-article-sirocco .article-body :is(h1, h2, h3, h4, h5, h6) { font-family: var(--font-ui); }
+.theme-article-sirocco .note-toc-strip { z-index: 10; position: relative; }
+.theme-article-sirocco .note-toc-bar { width: 100%; margin-inline: 0; }
+
+.sirocco-shelf-actions {
+	position: sticky;
+	z-index: 15;
+	bottom: max(1.25rem, env(safe-area-inset-bottom));
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+	gap: 0.625rem;
+	min-height: 47px;
+	margin: 1.25rem 0;
+	pointer-events: none;
+}
+.sirocco-shelf-actions button { width: 47px; height: 47px; pointer-events: auto; }
+.sirocco-shelf-actions [role='status']:not(:empty) {
+	position: absolute;
+	right: 0;
+	bottom: calc(100% + 0.5rem);
+	max-width: 100%;
+	padding: 0.4rem 0.7rem;
+	border-radius: var(--radius);
+	background: var(--surface);
+	box-shadow: var(--shadow);
+	font: 0.875rem/1.4 var(--font-ui);
+}
+@media (max-width: 22rem) {
+	.sirocco-tools, .header-actions:has(> .sirocco-tools) { gap: 0; }
+}

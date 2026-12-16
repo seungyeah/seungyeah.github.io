@@ -81,7 +81,7 @@ export function createBlogHome({ mount }) {
 				hash = decodeURIComponent(hash);
 			} catch {}
 			if (books.some((node) => node.id === hash)) show('books', hash);
-			else if (!hash) show('overview');
+			else if (!hash) show(home.dataset.blogDefaultTab || 'overview');
 			else if (tabs.some((node) => node.dataset.blogTab === hash)) show(hash);
 			else if (
 				[...home.querySelectorAll('.home-introduction [id]')].some(

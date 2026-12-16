@@ -1,0 +1,58 @@
+/* The same authored figure is used in the theme picker and in published Markdown. */
+.quadrat-graphic {
+	--quadrat-map-land: #e4f3f6;
+	--quadrat-map-sea: #d7ecf0;
+	--quadrat-map-ink: #1f2c2f;
+	min-width: 0;
+	margin: 1.875rem 0;
+	font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+	line-height: 1.3;
+	letter-spacing: normal;
+	overflow-wrap: anywhere;
+}
+.quadrat-graphic figcaption strong {
+	display: block;
+	font: 700 calc(1.094rem * var(--font-scale, 1))/1.26 'Iowan Old Style', Palatino, Georgia, 'AppleMyungjo', Batang, serif;
+}
+.quadrat-graphic figcaption p {
+	margin: 0.125rem 0 0;
+	font-size: calc(0.969rem * var(--font-scale, 1));
+}
+.quadrat-graphic .quadrat-legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.3rem 1rem;
+	padding: 0;
+	margin: 0.625rem 0;
+	list-style: none;
+	font-size: calc(0.969rem * var(--font-scale, 1));
+}
+.quadrat-legend li { display: inline-flex; align-items: center; gap: 0.4375rem; margin: 0; }
+.quadrat-legend i { width: 0.9375rem; height: 0.9375rem; border-radius: 2px; background: var(--swatch); box-shadow: inset 0 0 0 1px #171d1e1a; }
+.quadrat-severe { --swatch: #5f2a30; }
+.quadrat-very-strong { --swatch: #9c4038; }
+.quadrat-strong { --swatch: #d98a4e; }
+.quadrat-moderate { --swatch: #f0dcb0; }
+.quadrat-map { display: block; width: 100%; height: auto; background: var(--quadrat-map-land); }
+.quadrat-map path { fill: var(--swatch, none); }
+.quadrat-map .quadrat-water { fill: var(--quadrat-map-sea); stroke: #76888b; stroke-width: 0.8; }
+.quadrat-map text {
+	fill: var(--quadrat-map-ink);
+	stroke: #f6fdfe;
+	stroke-width: 3px;
+	stroke-linejoin: round;
+	paint-order: stroke;
+	font: 13.5px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+}
+.quadrat-map .quadrat-region { font-size: 12px; font-weight: 600; letter-spacing: 2px; }
+.quadrat-map .quadrat-point { fill: #f6fdfe; stroke: var(--quadrat-map-ink); stroke-width: 1.5; }
+.quadrat-map .quadrat-epicenter-ring { fill: none; stroke: var(--quadrat-map-ink); stroke-width: 1.3; }
+.quadrat-leader, .quadrat-scale path { stroke: var(--quadrat-map-ink); stroke-width: 1; }
+.quadrat-scale text { font-size: 11px; }
+.quadrat-credit {
+	margin-top: 0.5625rem;
+	border-top: 1px solid currentColor;
+	border-color: color-mix(in srgb, currentColor 15%, transparent);
+	padding-top: 0.4rem;
+	font-size: calc(0.8125rem * var(--font-scale, 1));
+}

@@ -393,3 +393,8 @@ main {
 .sentence-comments p {
 	margin: 0;
 }
+
+.article-publication, .editorial-photo, .editorial-photo figure[data-stock] { display: none; }
+:is(.theme-article-sirocco, .theme-article-portolan-quarterly, .theme-article-comfrey, .theme-article-contour) .editorial-photo[data-lead-from-prose] ~ .article-body > .article-image:not(.article-image ~ .article-image) {
+	display: none;
+}

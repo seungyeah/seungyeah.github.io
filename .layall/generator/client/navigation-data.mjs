@@ -62,10 +62,14 @@ function bookGroups(books, postPrefix, origin) {
 	return groups;
 }
 
+export function postDirectory(current) {
+	const path = current.endsWith('/index.html') ? current.slice(0, -10) : current;
+	return path.endsWith('/') ? path : path + '/';
+}
+
 export function bookNeighbors(books, current, postPrefix, origin) {
 	const groups = bookGroups(books, postPrefix, origin);
-	let pathname = current.endsWith('/index.html') ? current.slice(0, -10) : current;
-	if (!pathname.endsWith('/')) pathname += '/';
+	const pathname = postDirectory(current);
 	const group = groups.find((book) => book.some((entry) => entry.href === pathname));
 	const index = group?.findIndex((entry) => entry.href === pathname) ?? -1;
 	return index < 0

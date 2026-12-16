@@ -2,6 +2,10 @@ import { sentenceComments } from '../render/sentence-comments.mjs';
 import { inspectMp4 } from '../core/mp4.mjs';
 import { folderCrypto } from '../core/protection.mjs';
 import { noteToc } from '../render/note-toc.mjs';
+import { marketQuote } from '../render/woad-markets.mjs';
+import { essaySummary } from '../render/article-byline.mjs';
+import { editorialPhoto, editorialPhotoThemes } from '../render/editorial-photo.mjs';
+import { readingTimeLabel } from '../render/text.mjs';
 import { mountProtectedDiscussion } from './discussions.mjs';
 import { listeners } from './lifecycle.mjs';
 import { mountNoteToc } from './note-navigation.mjs';
@@ -55,6 +59,8 @@ export function mountProtected(
 	const locked = (notice = '') => {
 		if (disposed || suspended) return;
 		clear();
+		const badge = publicMetadata[0]?.querySelector('.comfrey-access');
+		if (badge) host.append(badge.cloneNode(true));
 		host.append(
 			text('h1', '보호된 글'),
 			text('p', '이 폴더의 비밀번호를 입력하세요. 잠금 해제는 이 브라우저에 기억됩니다.')
@@ -159,24 +165,55 @@ export function mountProtected(
 					: '잠금 해제 정보를 지웠습니다.'
 			);
 		};
+		const rendered = renderMarkdown(source.body, assets);
+		const title = String(source.title || '제목 없는 글');
+		const dates = publicMetadata[1]?.cloneNode(true);
+		const estimate = readingTimeLabel(rendered.html, document.documentElement.lang);
+		if (dates && estimate) {
+			const label = text('span', estimate);
+			label.className = 'reading-estimate';
+			dates.prepend(label);
+		}
 		const header = document.createElement('header');
 		header.className = 'note-protected-header';
-		header.append(
-			...[
-				publicMetadata[0]?.cloneNode(true),
-				text('h1', String(source.title || '제목 없는 글')),
-				publicMetadata[1]?.cloneNode(true),
-			].filter(Boolean)
-		);
+		const brumal = document.querySelector('template[data-brumal-protected]')?.content?.cloneNode(true);
+		const cover = [...assets.values()].find((asset) => asset.image && !asset.posterFor);
+		if (brumal) {
+			brumal.querySelector('h1').textContent = title;
+			if (cover) brumal.querySelector('.brumal-hero').style.setProperty('--brumal-cover', 'url(' + JSON.stringify(cover.url) + ')');
+			const news = brumal.querySelector('.woad-hero');
+			const photo = rendered.firstImage || (cover && { url: cover.url });
+			if (news && photo) {
+				news.style.setProperty('--woad-poster', 'url(' + JSON.stringify(photo.url) + ')');
+				const poster = news.querySelector('.woad-poster');
+				poster.removeAttribute('aria-label');
+				poster.removeAttribute('role');
+				if (photo.alt) {
+					poster.setAttribute('role', 'img');
+					poster.setAttribute('aria-label', photo.alt);
+				} else poster.setAttribute('aria-hidden', 'true');
+			}
+		}
+		header.append(...[publicMetadata[0]?.cloneNode(true), brumal || text('h1', title), dates].filter(Boolean));
+		const quotes = Array.isArray(source.tags) ? source.tags.map((tag) => marketQuote(tag)).join('') : '';
+		const summary = essaySummary(source.summaries) + quotes;
+		if (summary) {
+			const template = document.createElement('template');
+			template.innerHTML = summary;
+			header.append(template.content);
+		}
 		host.append(relock, status, header);
 		const content = document.createElement('div');
 		content.className = 'article-body';
-		const rendered = renderMarkdown(source.body, assets);
+		if (cover) content.dataset.cover = cover.url;
 		content.innerHTML = rendered.html;
-		const tocMarkup = noteToc(rendered.headings);
-		if (tocMarkup) {
+		const article = host.closest?.('.article');
+		const photos = Object.fromEntries(editorialPhotoThemes.map((name) => [name, article?.dataset[name + 'Stock']]));
+		const photo = editorialPhoto(rendered, cover?.url, photos, document.documentElement.lang);
+		const tocMarkup = noteToc(rendered.headings, title);
+		if (photo || tocMarkup) {
 			const template = document.createElement('template');
-			template.innerHTML = tocMarkup;
+			template.innerHTML = photo + (tocMarkup || '');
 			host.append(template.content);
 		}
 		host.append(content);

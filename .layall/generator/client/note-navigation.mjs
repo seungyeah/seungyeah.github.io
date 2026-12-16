@@ -1,7 +1,14 @@
+import { mountBrumalBookmark, mountBrumalRelated } from './brumal-reader.mjs';
+import { mountComfreyReader } from './comfrey-reader.mjs';
+import { mountFeldsparReader } from './feldspar-reader.mjs';
 import { listeners } from './lifecycle.mjs';
 import { bookNeighbors } from './navigation-data.mjs';
 import { mountPageList } from './page-list.mjs';
+import { mountQuadratReader } from './quadrat-reader.mjs';
 import { mountReadingBar } from './reading-bar.mjs';
+import { mountSiroccoReader } from './sirocco-reader.mjs';
+import { mountPortolanReader } from './portolan-reader.mjs';
+import { mountWoadReader } from './woad-reader.mjs';
 export { bookNeighbors } from './navigation-data.mjs';
 
 // Re-evaluate every heading's current position; an intersection-only cursor can
@@ -19,6 +26,8 @@ export function mountNoteToc(scope, { document, window }) {
 	const body = scope.querySelector('.article-body');
 	if (!body) return { refresh() {}, dispose() {} };
 	const strip = scope.querySelector('[data-note-toc-strip]');
+	const summary = scope.querySelector('[data-reading-summary]');
+	const pill = strip || summary;
 	const toggle = strip?.querySelector('[data-note-toc-toggle]');
 	const dropdown = strip?.querySelector('[data-note-toc-dropdown]');
 	const marker = strip?.querySelector('[data-note-toc-marker]');
@@ -30,6 +39,22 @@ export function mountNoteToc(scope, { document, window }) {
 	const events = listeners();
 	const anchor = strip || body;
 	const readingBar = mountReadingBar(anchor, toggle, { document, window });
+	let mountedTheme, themeReader;
+	let bottomReader = false;
+	const setBottomReader = (enabled) => {
+		if (bottomReader === enabled) return;
+		bottomReader = enabled;
+		readingBar.reset();
+		if (!pill) return;
+		pill.classList.toggle('reading-pill', enabled);
+		if (enabled) body.after(pill);
+		else {
+			body.before(pill);
+			pill.style.removeProperty('--reading-progress');
+			toggle?.removeAttribute('aria-description');
+		}
+		if (summary) summary.hidden = !enabled;
+	};
 	let suspended = false;
 	let scrolled = false;
 	let frame = 0,
@@ -61,16 +86,49 @@ export function mountNoteToc(scope, { document, window }) {
 		frame = window.requestAnimationFrame(() => {
 			frame = 0;
 			if (disposed || suspended) return;
-			const offset = readingBar.refresh(scrolled);
+			const theme = root.dataset.theme;
+			if (theme !== mountedTheme) {
+				themeReader?.dispose();
+				themeReader = null;
+				mountedTheme = theme;
+				setBottomReader(theme === 'static-site-search');
+				const platform = { document, window };
+				if (theme === 'feldspar') themeReader = mountFeldsparReader(scope, body, strip, platform);
+				else if (theme === 'quadrat') themeReader = mountQuadratReader(scope, platform);
+				else if (theme === 'woad-markets') themeReader = mountWoadReader(scope, body, platform);
+				else if (theme === 'comfrey') themeReader = mountComfreyReader(scope, body, platform);
+				else if (theme === 'sirocco') themeReader = mountSiroccoReader(scope, body, platform);
+				else if (theme === 'portolan-quarterly') themeReader = mountPortolanReader(scope, body, platform);
+				else if (theme === 'brumal') themeReader = { dispose: mountBrumalBookmark(scope, platform) };
+				if (themeReader && theme !== 'brumal') readingBar.reset();
+			}
+			const feldspar = theme === 'feldspar' && themeReader;
+			const scroller = document.scrollingElement || root;
+			const offset = bottomReader || (themeReader && theme !== 'brumal')
+				? (header?.getBoundingClientRect().height || 0) + 16
+				: readingBar.refresh(scrolled);
 			scrolled = false;
 			scope.style.setProperty('--note-heading-offset', `${offset}px`);
-			const scroller = document.scrollingElement || root;
 			const maxScroll = scroller.scrollHeight - scroller.clientHeight;
 			const atBottom =
 				maxScroll > 0 && scroller.scrollTop > 0 && maxScroll - scroller.scrollTop <= 2;
 			select(
 				hashTarget || (atBottom ? headings.at(-1) : readingHeading(headings, offset + 1))
 			);
+			const progressBar = feldspar?.actions || (bottomReader && pill);
+			if (progressBar) {
+				const unread =
+					body.getBoundingClientRect().bottom - progressBar.getBoundingClientRect().top;
+				const scroll = Math.max(0, scroller.scrollTop);
+				const percent =
+					unread <= 0 || atBottom ? 100 : Math.round((100 * scroll) / (scroll + unread));
+				if (feldspar) feldspar.progress(percent);
+				else {
+					pill.style.setProperty('--reading-progress', percent + '%');
+					if (summary) summary.setAttribute('aria-valuenow', String(percent));
+					else toggle?.setAttribute('aria-description', label.textContent + ' · ' + percent + '%');
+				}
+			}
 			hashTarget = undefined;
 		});
 	};
@@ -165,6 +223,8 @@ export function mountNoteToc(scope, { document, window }) {
 			appearance?.disconnect();
 			if (frame) window.cancelAnimationFrame(frame);
 			close();
+			themeReader?.dispose();
+			setBottomReader(false);
 			readingBar.dispose();
 			scope.style.removeProperty('--note-heading-offset');
 		},
@@ -180,6 +240,7 @@ export function mountNoteNavigation(
 		article && !article.querySelector('[data-protected-post]')
 			? mountNoteToc(article, { document, window })
 			: null;
+	const related = mountBrumalRelated(article, config, { document, window });
 	const bottom = article?.querySelector('.article-bottom-nav');
 	let disposed = false,
 		pending,
@@ -227,6 +288,7 @@ export function mountNoteNavigation(
 	};
 	const list = bottom && mountPageList(bottom, { document, window, loadBook });
 	const refresh = () => {
+		related?.refresh();
 		toc?.refresh();
 		if (!disposed && bottom) void loadBook().catch(() => {});
 	};
@@ -235,6 +297,7 @@ export function mountNoteNavigation(
 		refresh,
 		dispose() {
 			disposed = true;
+			related?.dispose();
 			toc?.dispose();
 			list?.dispose();
 		},
