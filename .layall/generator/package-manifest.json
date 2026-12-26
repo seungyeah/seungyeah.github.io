@@ -1,7 +1,7 @@
 {
   "format": "layall-generator-package",
   "version": 1,
-  "sha256": "d334dae14de14346fd934921dc83e3879e82eab3e6ea17355efd46272c0d3c4f",
+  "sha256": "63174a6027e3b24569d37a083c0be25af2472e5b1deb99fcc4b7466ad7cd7b68",
   "entries": [
     {
       "path": "build.mjs",
@@ -571,7 +571,7 @@
     {
       "path": "generator/build-inputs.json",
       "size": 126554,
-      "sha256": "3d912780195ee3583c253cdb7cd4e36c6df5f84bd134285a395cdc7ad1194e16"
+      "sha256": "12cfd2a869a2af8b4b4dc8f44446a8b94770a767bae66676b0bfe122238b382c"
     },
     {
       "path": "generator/client/article-code.mjs",

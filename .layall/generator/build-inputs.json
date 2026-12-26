@@ -2,7 +2,7 @@
   "format": "layall-generator-build-inputs",
   "version": 1,
   "bundlerVersion": "0.25.12",
-  "sourceStamp": "// layall-generator-source-sha256: bb8614973ccdb59a637083f486264e72561b1ece48c7dfecfa2c03187e349266",
+  "sourceStamp": "// layall-generator-source-sha256: e60f8c917b9e7f15dc403c42aa5ad1eeb2cfd6d8359ad6999bbb4e8c7c78c27a",
   "inputs": [
     {
       "path": "node_modules/.pnpm/highlight.js@11.12.0/node_modules/highlight.js/lib/common.js",
@@ -1994,7 +1994,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "a423041b31d0984b16d0d3579e1b4cc4f44cda35251ccc7c5a04cfdf1c26bf03"
+      "sha256": "0866a179ce1bfc74047775b315d8e56b03cadcd14aad0ac8032b84671950ec94"
     },
     {
       "path": "pnpm-lock.yaml",
